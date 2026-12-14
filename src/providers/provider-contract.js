@@ -1,3 +1,17 @@
+export const MAX_PROVIDER_TIMEOUT_MS = 2_147_483_647;
+
+export function validateProviderTimeout(timeoutMs) {
+  if (
+    !Number.isSafeInteger(timeoutMs) ||
+    timeoutMs <= 0 ||
+    timeoutMs > MAX_PROVIDER_TIMEOUT_MS
+  ) {
+    throw new TypeError(
+      `timeoutMs must be a positive safe integer no greater than ${MAX_PROVIDER_TIMEOUT_MS}.`,
+    );
+  }
+}
+
 export class TextGenerationProvider {
   constructor(providerName) {
     if (new.target === TextGenerationProvider) {
@@ -17,15 +31,30 @@ export async function requestProviderJson(
   options,
   timeoutMs = 30000,
 ) {
-  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
-    throw new TypeError("timeoutMs must be a positive number.");
+  validateProviderTimeout(timeoutMs);
+
+  if (typeof fetchImpl !== "function") {
+    throw new TypeError("fetchImpl must be a function.");
+  }
+
+  const externalSignal = options?.signal;
+
+  if (
+    externalSignal !== undefined &&
+    (
+      externalSignal === null ||
+      typeof externalSignal.aborted !== "boolean" ||
+      typeof externalSignal.addEventListener !== "function" ||
+      typeof externalSignal.removeEventListener !== "function"
+    )
+  ) {
+    throw new TypeError("signal must be an AbortSignal when provided.");
   }
 
   const controller = new AbortController();
   let timedOut = false;
   let externallyAborted = false;
 
-  const externalSignal = options?.signal;
   const abortFromExternalSignal = () => {
     externallyAborted = true;
     controller.abort();
