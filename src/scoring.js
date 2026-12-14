@@ -56,10 +56,6 @@ export function calculateScore(checkResults) {
     (sum, item) => sum + (item.passed ? item.weight : 0),
     0,
   );
-  const measuredWeight = measuredChecks.reduce(
-    (sum, item) => sum + item.weight,
-    0,
-  );
   const score = measurementErrors.length > 0
     ? null
     : Number(((earnedWeight / totalWeight) * 100).toFixed(2));
