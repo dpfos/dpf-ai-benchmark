@@ -143,6 +143,7 @@ Avoid personal, confidential, proprietary, or domain-restricted material.
 
 - [Project roadmap](./ROADMAP.md)
 - [Evaluation walkthrough](./docs/DEMO.md)
+- [Evaluation result format and scoring](./docs/RESULTS.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
