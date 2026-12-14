@@ -57,6 +57,6 @@ Reports will be reviewed by the project owner. Please allow reasonable time for 
 - RE2 requires Unicode mode. The implementation adds the `u` flag when omitted.
 - RE2 treats `.` as matching newline characters regardless of the `s` flag.
   Review patterns for this semantic difference from JavaScript RegExp.
-- Custom JavaScript evaluators execute synchronously in the same Node.js process as the engine. Exception isolation does not sandbox them, prevent mutation, or stop infinite loops/resource exhaustion. Treat evaluator code as trusted code; do not load untrusted evaluator functions. The engine does not claim CPU or memory isolation for custom evaluators.
+- Custom JavaScript evaluators execute synchronously in the same Node.js process as the engine. They are disabled by default: callers must explicitly pass `allowTrustedEvaluators: true` to `evaluateBenchmark` to run them. Set that option only for evaluator functions supplied by trusted application code. Exception isolation does not sandbox them, prevent mutation, or stop infinite loops/resource exhaustion. Do not enable this option for user-submitted or community benchmark definitions. The engine does not claim CPU or memory isolation for custom evaluators.
 - Review benchmark files before accepting contributions. Do not load benchmark
   definitions from untrusted sources into automated evaluation services.
