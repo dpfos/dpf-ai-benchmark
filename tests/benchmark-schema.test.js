@@ -215,3 +215,26 @@ test("rejects a matcher with a non-string pattern", () => {
   assert.equal(result.valid, false);
   assert.match(result.errors.join(" "), /pattern must be a non-empty string/);
 });
+
+
+test("accepts the maximum number of checks", () => {
+  const checks = Array.from({ length: 100 }, (_, index) => ({
+    id: `CHECK_${index}`,
+    weight: 1,
+    matcher: { type: "regex", pattern: "PASS" },
+  }));
+
+  assert.equal(validateBenchmark({ ...validDefinition, checks }).valid, true);
+});
+
+test("rejects a benchmark with more than 100 checks", () => {
+  const checks = Array.from({ length: 101 }, (_, index) => ({
+    id: `CHECK_${index}`,
+    weight: 1,
+    matcher: { type: "regex", pattern: "PASS" },
+  }));
+
+  const result = validateBenchmark({ ...validDefinition, checks });
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /no more than 100 items/);
+});
