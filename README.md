@@ -142,6 +142,7 @@ Avoid personal, confidential, proprietary, or domain-restricted material.
 
 - [Project roadmap](./ROADMAP.md)
 - [Evaluation walkthrough](./docs/DEMO.md)
+- [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
 ## Runtime dependency and third-party notices
