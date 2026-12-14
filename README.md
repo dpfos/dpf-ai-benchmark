@@ -98,6 +98,7 @@ docs/
   BENCHMARK_REVIEW.md
   INCLUDED_BENCHMARK_AUDIT.md
   REPRODUCIBILITY.md
+  SCORING_METHODOLOGY_EXPERIMENT.md
 ```
 
 ## Optional provider adapters
@@ -166,6 +167,7 @@ See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended
 - [Benchmark review guide](./docs/BENCHMARK_REVIEW.md)
 - [Included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md)
 - [Reproducibility and run records](./docs/REPRODUCIBILITY.md)
+- [Weighted scoring methodology experiment](./docs/SCORING_METHODOLOGY_EXPERIMENT.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
