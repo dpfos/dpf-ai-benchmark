@@ -424,3 +424,41 @@ test("providers reject fractional and overflowing timeout configuration", () => 
     );
   }
 });
+
+
+test("OpenAI-compatible provider rejects unsafe base URLs", () => {
+  for (const baseUrl of [
+    "http://example.test/v1",
+    "https://user:pass@example.test/v1",
+    "https://example.test/v1?token=secret",
+    "https://example.test/v1#fragment",
+    "not a URL",
+  ]) {
+    assert.throws(
+      () => new OpenAICompatibleProvider({ apiKey: "key", model: "model", baseUrl }),
+      /baseUrl must/,
+    );
+  }
+});
+
+test("both providers reject prompts above the UTF-8 byte limit before fetch", async () => {
+  let fetchCalled = false;
+  const fetchImpl = async () => {
+    fetchCalled = true;
+    throw new Error("Fetch must not be called");
+  };
+  const prompt = "é".repeat(524289);
+
+  const providers = [
+    new OpenAICompatibleProvider({ apiKey: "key", model: "model", fetchImpl }),
+    new GeminiProvider({ apiKey: "key", model: "model", fetchImpl }),
+  ];
+
+  for (const provider of providers) {
+    await assert.rejects(
+      provider.generate(prompt),
+      /prompt exceeds the maximum size of 1048576 UTF-8 bytes/,
+    );
+  }
+  assert.equal(fetchCalled, false);
+});
