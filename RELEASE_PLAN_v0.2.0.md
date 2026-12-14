@@ -32,22 +32,28 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 ### P0: correctness and security
 
 - [ ] Add boundary tests for every public schema constraint and matcher limit.
-- [ ] Add adversarial tests for malformed definitions, large inputs, unsupported RE2 syntax, and scoring edge cases.
+- [x] Add adversarial tests for malformed definitions, large inputs, unsupported RE2 syntax, and scoring edge cases.
 - [ ] Review regex semantics and resource limits against the actual RE2-WASM API.
-- [ ] Ensure all matcher instances are released on both success and failure paths.
+- [x] Ensure all matcher instances are released on both success and failure paths.
 - [ ] Review dependency provenance, lockfile reproducibility, and third-party notices.
 
 ### P1: provider workflow examples
 
 - [x] Add runnable examples for both provider adapters, backed by mocked adapter and cancellation tests.
-- [ ] Document required configuration and credential handling without embedding secrets in files.
-- [ ] Keep all provider network calls out of the default offline benchmark command.
+- [x] Document required configuration and credential handling without embedding secrets in files.
+- [x] Keep all provider network calls out of the default offline benchmark command.
 
 ### P1: benchmark quality
 
 - [ ] Add a small number of domain-neutral examples only where criteria are deterministic and independently reviewable.
-- [ ] Add guidance for reviewing ambiguity, false positives, false negatives, and unintended bias.
-- [ ] State clearly what each benchmark does and does not measure.
+- [x] Add guidance for reviewing ambiguity, false positives, false negatives, scoring weights, and unintended bias.
+- [x] State clearly what benchmark review does and does not establish.
+- [x] Document run-record metadata, hashing guidance, sensitive-data boundaries, and live-provider reproducibility limitations.
+- [x] Complete an initial static review of all four included benchmark definitions and document concrete risks.
+- [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
+- [x] Add deterministic positive, negative, and adversarial regression cases.
+- [x] Run the integrated regression suite, package checks, and offline benchmarks on Node.js 22, 24, and 26 in CI (workflow run #88 passed).
+- [x] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
 
 ### P1: contributor experience
 

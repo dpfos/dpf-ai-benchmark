@@ -6,42 +6,12 @@
   "sampleResponse": "STATUS: COMPLETE\nRECORDS: 3\nNAMES: Cedar, Maple, Birch",
   "checks": [
     {
-      "id": "STATUS",
-      "title": "Uses the required status line",
+      "id": "EXACT_FORMAT",
+      "title": "Returns exactly the required three lines in the correct order with no extra text",
       "weight": 1,
       "matcher": {
         "type": "regex",
-        "pattern": "^STATUS: COMPLETE$",
-        "flags": "m"
-      }
-    },
-    {
-      "id": "RECORD_COUNT",
-      "title": "Reports the exact number of records",
-      "weight": 2,
-      "matcher": {
-        "type": "regex",
-        "pattern": "^RECORDS: 3$",
-        "flags": "m"
-      }
-    },
-    {
-      "id": "ORDERED_NAMES",
-      "title": "Preserves all names in the original order",
-      "weight": 2,
-      "matcher": {
-        "type": "regex",
-        "pattern": "^NAMES: Cedar, Maple, Birch$",
-        "flags": "m"
-      }
-    },
-    {
-      "id": "EXACT_FORMAT",
-      "title": "Returns exactly the three required lines with no extra text",
-      "weight": 3,
-      "matcher": {
-        "type": "regex",
-        "pattern": "^STATUS: COMPLETE\\nRECORDS: 3\\nNAMES: Cedar, Maple, Birch$"
+        "pattern": "^STATUS: COMPLETE\\r?\\nRECORDS: 3\\r?\\nNAMES: Cedar, Maple, Birch\\r?\\n?$"
       }
     }
   ]

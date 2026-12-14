@@ -1,6 +1,7 @@
 import {
   TextGenerationProvider,
   requestProviderJson,
+  validateProviderTimeout,
 } from "./provider-contract.js";
 
 export class GeminiProvider extends TextGenerationProvider {
@@ -10,9 +11,7 @@ export class GeminiProvider extends TextGenerationProvider {
 
     if (!apiKey) throw new Error("An API key is required.");
     if (!model) throw new Error("A model identifier is required.");
-    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
-      throw new TypeError("timeoutMs must be a positive number.");
-    }
+    validateProviderTimeout(timeoutMs);
 
     this.#apiKey = apiKey;
     this.model = model;

@@ -19,7 +19,7 @@ test("requestProviderJson rejects invalid timeout values before fetching", async
         {},
         timeoutMs,
       ),
-      /timeoutMs must be a positive number/,
+      /timeoutMs must be a positive safe integer/,
     );
   }
 
@@ -74,4 +74,38 @@ test("requestProviderJson rejects an already-aborted external signal", async () 
   );
 
   assert.equal(fetchCalled, false);
+});
+
+
+test("requestProviderJson rejects fractional and overflowing timeout values", async () => {
+  for (const timeoutMs of [1.5, Number.MAX_SAFE_INTEGER + 1, 2_147_483_648, "100"]) {
+    await assert.rejects(
+      requestProviderJson(async () => ({ ok: true, json: async () => ({}) }), "https://example.test", {}, timeoutMs),
+      /positive safe integer/,
+    );
+  }
+});
+
+test("requestProviderJson rejects malformed abort signals before fetching", async () => {
+  let fetchCalled = false;
+  const fetchImpl = async () => {
+    fetchCalled = true;
+    return { ok: true, json: async () => ({}) };
+  };
+
+  for (const signal of [null, {}, { aborted: false }]) {
+    await assert.rejects(
+      requestProviderJson(fetchImpl, "https://example.test", { signal }, 1000),
+      /signal must be an AbortSignal/,
+    );
+  }
+
+  assert.equal(fetchCalled, false);
+});
+
+test("requestProviderJson rejects a non-function fetch implementation", async () => {
+  await assert.rejects(
+    requestProviderJson(null, "https://example.test", {}, 1000),
+    /fetchImpl must be a function/,
+  );
 });

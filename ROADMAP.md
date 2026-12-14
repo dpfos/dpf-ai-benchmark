@@ -23,12 +23,21 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [x] Add an instruction-following benchmark with explicit output and constraint checks.
 - [ ] Add more domain-neutral benchmark examples with explicit expected behavior.
 - [ ] Add boundary and adversarial test cases for scoring and matcher behavior.
-- [ ] Document how to review benchmark criteria for ambiguity and unintended bias.
+- [x] Document how to review benchmark criteria for ambiguity, false positives, false negatives, and unintended bias.
+- [x] Document recommended run metadata and the limits of live-provider reproducibility.
+- [x] Complete an initial static audit of all four included benchmark definitions.
+- [x] Add a deterministic multi-check scoring experiment for weighted and critical outcomes.
+- [x] Add a cross-dimension experiment to test criterion separation without introducing dimension-level scoring.
+- [x] Add a cross-task generalization experiment across aggregation, operational summary, and resource allocation fixtures.
+- [x] Add a controlled paraphrase and matcher-boundary robustness experiment without weakening exact-output benchmark contracts.
+- [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
+- [x] Add deterministic positive, negative, and adversarial regression cases for the four included definitions.
+- [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
 
 ### 3. Provider workflows
 - [x] Add examples for explicitly invoking provider adapters.
 - [ ] Improve configuration guidance without storing credentials in benchmark files.
-- [ ] Explore repeatable experiment records while keeping provider calls opt-in.
+- [x] Define a recommended run-record format while keeping provider calls opt-in. Automated run-record generation remains future work.
 
 ### 4. Community and maintenance
 - [ ] Gather feedback from early users and contributors.

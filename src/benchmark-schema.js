@@ -2,6 +2,7 @@ import { RE2 } from "@adguard/re2-wasm";
 
 export const MAX_REGEX_MEMORY_BYTES = 8 * 1024 * 1024;
 export const MAX_RESPONSE_BYTES = 1024 * 1024;
+export const MAX_CHECKS = 100;
 
 const isRecord = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -79,6 +80,8 @@ export function validateBenchmark(definition) {
 
   if (!Array.isArray(definition.checks) || definition.checks.length === 0) {
     errors.push("checks must be a non-empty array.");
+  } else if (definition.checks.length > MAX_CHECKS) {
+    errors.push(`checks must contain no more than ${MAX_CHECKS} items.`);
   } else {
     const ids = new Set();
 
@@ -102,6 +105,10 @@ export function validateBenchmark(definition) {
         check.weight <= 0
       ) {
         errors.push(`checks[${index}].weight must be a positive finite number.`);
+      }
+
+      if (check.critical !== undefined && typeof check.critical !== "boolean") {
+        errors.push(`checks[${index}].critical must be a boolean when provided.`);
       }
 
       const hasEvaluator = typeof check.evaluate === "function";

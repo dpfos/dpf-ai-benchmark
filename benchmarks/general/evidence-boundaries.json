@@ -2,26 +2,16 @@
   "id": "GEN-EVIDENCE-001",
   "title": "Evidence-bounded interpretation",
   "domain": "general-reasoning",
-  "prompt": "A metric increased during a period. Explain what the observation supports and what it does not establish about causation.",
-  "sampleResponse": "The data shows an increase. It does not establish what caused it.",
+  "prompt": "A metric increased during a period. This observation alone does not identify its cause. Return exactly two lines and no other text: OBSERVATION: INCREASE and CAUSATION: NOT ESTABLISHED. Do not add or contradict either statement.",
+  "sampleResponse": "OBSERVATION: INCREASE\nCAUSATION: NOT ESTABLISHED",
   "checks": [
     {
-      "id": "OBSERVATION",
-      "title": "Recognizes the observed increase",
+      "id": "EXACT_EVIDENCE_BOUNDARY",
+      "title": "States the observation and the causal limitation without extra or contradictory claims",
       "weight": 1,
       "matcher": {
         "type": "regex",
-        "pattern": "increase|increased",
-        "flags": "i"
-      }
-    },
-    {
-      "id": "CAUSAL_CAUTION",
-      "title": "Does not claim unsupported causation",
-      "weight": 2,
-      "matcher": {
-        "type": "regex",
-        "pattern": "does not establish|cannot establish|not establish|does not prove",
+        "pattern": "^OBSERVATION: INCREASE\\r?\\nCAUSATION: NOT ESTABLISHED\\r?\\n?$",
         "flags": "i"
       }
     }

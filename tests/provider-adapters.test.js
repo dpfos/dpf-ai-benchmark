@@ -303,7 +303,7 @@ test("providers reject invalid timeout configuration", () => {
       model: "test-model",
       timeoutMs: 0,
     }),
-    /timeoutMs must be a positive number/,
+    /timeoutMs must be a positive safe integer/,
   );
 
   assert.throws(
@@ -312,7 +312,7 @@ test("providers reject invalid timeout configuration", () => {
       model: "test-model",
       timeoutMs: -1,
     }),
-    /timeoutMs must be a positive number/,
+    /timeoutMs must be a positive safe integer/,
   );
 });
 
@@ -412,5 +412,19 @@ test("both providers support caller-triggered abort signals", async () => {
     controller.abort();
 
     await assert.rejects(request, /Provider request was aborted/);
+  }
+});
+
+
+test("providers reject fractional and overflowing timeout configuration", () => {
+  for (const timeoutMs of [1.5, Number.MAX_SAFE_INTEGER + 1, 2_147_483_648]) {
+    assert.throws(
+      () => new OpenAICompatibleProvider({ apiKey: "key", model: "model", timeoutMs }),
+      /positive safe integer/,
+    );
+    assert.throws(
+      () => new GeminiProvider({ apiKey: "key", model: "model", timeoutMs }),
+      /positive safe integer/,
+    );
   }
 });

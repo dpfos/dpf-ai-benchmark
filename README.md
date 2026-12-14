@@ -53,10 +53,10 @@ The current general benchmark examples cover:
 
 - `GEN-ARITH-001`: arithmetic evaluation.
 - `GEN-RESOURCE-001`: resource allocation.
-- `GEN-EVIDENCE-001`: evidence boundaries.
+- `GEN-EVIDENCE-001`: evidence-boundary statement conformance.
 - `GEN-INSTRUCTION-001`: instruction following and constraint satisfaction.
 
-These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models.
+These examples use deterministic, constrained output checks. Their scores should not be interpreted as universal rankings of AI models or semantic evaluations of broad capabilities. See the [included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md) for scope and limitations.
 
 ## Project structure
 
@@ -84,9 +84,14 @@ benchmarks/
 
 tests/
   evaluation-engine.test.js
+  included-benchmarks.test.js
   scoring.test.js
   provider-adapters.test.js
   provider-contract.test.js
+  scoring-methodology.test.js
+  dimension-evaluation.test.js
+  cross-task-generalization.test.js
+  robustness-paraphrase.test.js
 
 docs/
   SECURITY.md
@@ -94,6 +99,13 @@ docs/
   DEMO.md
   RESULTS.md
   PROVIDER_WORKFLOWS.md
+  BENCHMARK_REVIEW.md
+  INCLUDED_BENCHMARK_AUDIT.md
+  REPRODUCIBILITY.md
+  SCORING_METHODOLOGY_EXPERIMENT.md
+  CROSS_DIMENSION_EVALUATION_EXPERIMENT.md
+  CROSS_TASK_GENERALIZATION_EXPERIMENT.md
+  ROBUSTNESS_PARAPHRASE_EXPERIMENT.md
 ```
 
 ## Optional provider adapters
@@ -145,7 +157,13 @@ A benchmark definition contains an identifier, title, domain, prompt, and weight
 
 Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
+Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) and inspect the [included-benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md).
+
 Avoid personal, confidential, proprietary, or domain-restricted material.
+
+## Recording evaluations
+
+See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended metadata to preserve when comparing runs. This is documentation guidance; the current engine does not yet emit the full archival record automatically.
 
 ## Roadmap and walkthrough
 
@@ -153,6 +171,13 @@ Avoid personal, confidential, proprietary, or domain-restricted material.
 - [Evaluation walkthrough](./docs/DEMO.md)
 - [Evaluation result format and scoring](./docs/RESULTS.md)
 - [End-to-end provider workflows](./docs/PROVIDER_WORKFLOWS.md)
+- [Benchmark review guide](./docs/BENCHMARK_REVIEW.md)
+- [Included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md)
+- [Reproducibility and run records](./docs/REPRODUCIBILITY.md)
+- [Weighted scoring methodology experiment](./docs/SCORING_METHODOLOGY_EXPERIMENT.md)
+- [Cross-dimension evaluation experiment](./docs/CROSS_DIMENSION_EVALUATION_EXPERIMENT.md)
+- [Cross-task generalization experiment](./docs/CROSS_TASK_GENERALIZATION_EXPERIMENT.md)
+- [Robustness and controlled paraphrase experiment](./docs/ROBUSTNESS_PARAPHRASE_EXPERIMENT.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 

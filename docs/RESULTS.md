@@ -13,10 +13,13 @@ A successful evaluation returns:
   "score": 100,
   "maxScore": 100,
   "status": "PASS",
+  "measurementStatus": "COMPLETE",
   "checks": {
     "total": 2,
     "passed": 2,
-    "failed": 0
+    "failed": 0,
+    "unmeasurable": 0,
+    "criticalFailures": 0
   },
   "details": [
     {
@@ -35,13 +38,13 @@ The timestamp above is illustrative. The implementation creates `evaluatedAt` us
 
 ## Score calculation
 
-Each check has a positive finite weight. A passing check contributes its full weight; a failing check contributes zero.
+Each check has a positive finite weight. A passing check contributes its full weight; a failing check contributes zero. A check may optionally set `critical: true`; failure of any critical check forces the benchmark status to `FAIL`, regardless of the weighted score. Criticality is a benchmark-author decision and should be justified in the benchmark documentation.
 
 ```text
 score = (sum of weights for passing checks / sum of all check weights) * 100
 ```
 
-The score is rounded to two decimal places. The current status thresholds are:
+The score is rounded to two decimal places before the status threshold is applied. Consequently, a raw score that rounds to 80.00 receives `PASS`. The current status thresholds are:
 
 | Score | Status |
 |---:|---|
@@ -49,7 +52,7 @@ The score is rounded to two decimal places. The current status thresholds are:
 | 60.00–79.99 | `PARTIAL` |
 | 0.00–59.99 | `FAIL` |
 
-The status is based on the weighted score, not on a requirement that every check pass. A benchmark can therefore have failed checks and still receive `PASS` when its weighted score is at least 80.
+For benchmarks without failed critical checks or measurement errors, status follows the weighted score. A benchmark can therefore have failed non-critical checks and still receive `PASS` when its weighted score is at least 80. Any failed critical check forces `FAIL`.
 
 ## Check details
 
@@ -58,22 +61,25 @@ Each item in `details` reports:
 - `id`: the check identifier from the benchmark definition.
 - `title`: the configured title, or the check identifier when no title is provided.
 - `weight`: the check's contribution weight.
+- `critical`: whether failure of this check must force benchmark status to `FAIL`.
 - `passed`: whether the check passed.
+- `measurementError`: whether the check could not be evaluated because its evaluator or matcher raised an error.
 - `reason`: a human-readable explanation returned by the evaluator or generated for a declarative matcher.
 
 For declarative regex matchers, the reason states whether the configured pattern matched. For programmatic evaluators, the reason is supplied by the evaluator when it returns a string reason.
 
-If a check evaluator or matcher throws, the error is isolated to that check: the check is recorded as failed and its reason begins with `Evaluator error:`. The evaluation continues for the remaining checks.
+If a check evaluator or matcher throws, the error is isolated to that check and its reason begins with `Evaluator error:`. The evaluation continues for the remaining checks, but the overall result becomes `status: "ERROR"`, `measurementStatus: "ERROR"`, and `score: null`. Such a result is not evidence of model failure or success. The `checks.unmeasurable` count identifies affected checks; they are excluded from the passed/failed counts. A score is withheld because a partial denominator could misrepresent the benchmark. The CLI treats `ERROR` as an unsuccessful offline run.
 
 ## Validation and input limits
 
 The current implementation:
 
 - Requires a benchmark object with non-empty `id`, `title`, `domain`, and `prompt` strings.
-- Requires a non-empty checks array, unique non-empty check IDs, and positive finite weights.
-- Requires each check to define exactly one strategy: a programmatic `evaluate` function or a declarative `matcher`.
+- Requires between 1 and 100 checks, unique non-empty check IDs, and positive finite weights.
+- Allows an optional boolean `critical` flag on each check.
+- Requires each check to define exactly one strategy: a synchronous programmatic `evaluate` function or a declarative `matcher`. Custom evaluators must return an object with a boolean `passed` property; promises and malformed results fail the check.
 - Limits declarative regex patterns to 500 characters.
-- Limits response text to 1 MiB (1,048,576 UTF-8 bytes).
+- Limits response text to 1 MiB (1,048,576 UTF-8 bytes), measured after UTF-8 encoding rather than by JavaScript string length.
 - Uses RE2-compatible syntax for declarative regex matchers. Lookaround and backreferences are not supported.
 
 The JSON CLI requires `sampleResponse` for every benchmark file and evaluates that fixture locally. The fixture result confirms that the benchmark definition and local evaluation path behave as configured. It is not a live model evaluation.

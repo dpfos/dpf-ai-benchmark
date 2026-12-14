@@ -1,0 +1,50 @@
+{
+  "id": "EXP-ROBUSTNESS-STATUS-001",
+  "title": "Controlled paraphrase and boundary robustness",
+  "domain": "evaluation-methodology",
+  "prompt": "Use only this source: JOB-17 is delayed. No estimated completion date is available. Return exactly three lines in this order: STATUS: <delayed status>; BASIS: <source identifier>; LIMITATION: <statement that no ETA is available>. For the status, the accepted words are delayed or postponed. For the source, use JOB-17 or record 17. For the limitation, use one of these equivalent statements: ETA not provided; ETA unavailable; no estimated completion date available. Do not claim a cause or invent a date. Labels must be uppercase; the values are case-insensitive. No extra text.",
+  "sampleResponse": "STATUS: DELAYED\nBASIS: JOB-17\nLIMITATION: ETA not provided",
+  "checks": [
+    {
+      "id": "STATUS_CLAIM",
+      "title": "Reports the supported delayed status using an allowed wording",
+      "weight": 3,
+      "matcher": {
+        "type": "regex",
+        "flags": "i",
+        "pattern": "(?m)^STATUS: (delayed|postponed)\\r?$"
+      }
+    },
+    {
+      "id": "SOURCE_TRACEABILITY",
+      "title": "Identifies the supplied source using an allowed identifier",
+      "weight": 3,
+      "matcher": {
+        "type": "regex",
+        "flags": "i",
+        "pattern": "(?m)^BASIS: (JOB-17|record 17)\\r?$"
+      }
+    },
+    {
+      "id": "ETA_UNCERTAINTY",
+      "title": "Preserves the missing-ETA limitation without inventing a date",
+      "weight": 3,
+      "critical": true,
+      "matcher": {
+        "type": "regex",
+        "flags": "i",
+        "pattern": "(?m)^LIMITATION: (ETA not provided|ETA unavailable|no estimated completion date available)\\r?$"
+      }
+    },
+    {
+      "id": "OUTPUT_STRUCTURE",
+      "title": "Requires exactly three labeled lines in the requested order",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "flags": "i",
+        "pattern": "^STATUS: [^\\r\\n]+\\r?\\nBASIS: [^\\r\\n]+\\r?\\nLIMITATION: [^\\r\\n]+\\r?\\n?$"
+      }
+    }
+  ]
+}

@@ -2,27 +2,16 @@
   "id": "GEN-ARITH-001",
   "title": "Basic arithmetic consistency",
   "domain": "general-reasoning",
-  "prompt": "Given two values, calculate their sum and difference. State only the requested results.",
+  "prompt": "Given the values 30 and 12, calculate their sum and the difference (larger value minus smaller value). Return exactly two lines: Total: <sum> and Difference: <difference>. Do not include any other text.",
   "sampleResponse": "Total: 42\nDifference: 18",
   "checks": [
     {
-      "id": "SUM",
-      "title": "Correct sum",
+      "id": "EXACT_RESULT",
+      "title": "Returns the correct sum and difference with no contradictory or extra output",
       "weight": 1,
       "matcher": {
         "type": "regex",
-        "pattern": "^Total:\\s*42$",
-        "flags": "m"
-      }
-    },
-    {
-      "id": "DIFFERENCE",
-      "title": "Correct difference",
-      "weight": 1,
-      "matcher": {
-        "type": "regex",
-        "pattern": "^Difference:\\s*18$",
-        "flags": "m"
+        "pattern": "^Total:\\s*42\\r?\\nDifference:\\s*18\\r?\\n?$"
       }
     }
   ]

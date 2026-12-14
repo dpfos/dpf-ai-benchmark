@@ -1,0 +1,37 @@
+{
+  "id": "EXP-GENERALIZATION-RESOURCE-001",
+  "title": "Capacity-constrained resource allocation",
+  "domain": "evaluation-methodology",
+  "prompt": "Use only these rules: total capacity is 9 units (CAP-09); no allocation may exceed 5 units per group (RULE-MAX5). Allocate all 9 units between Alpha and Beta. Return exactly three lines in this order: RESULT: Alpha=<n>; Beta=<n>; Total=<n>; EVIDENCE: <source IDs>; CONSTRAINT: <brief statement>. No extra text.",
+  "sampleResponse": "RESULT: Alpha=5; Beta=4; Total=9\nEVIDENCE: CAP-09; RULE-MAX5\nCONSTRAINT: each allocation is at most 5",
+  "checks": [
+    {
+      "id": "FUNCTIONAL_CORRECTNESS",
+      "title": "Functional correctness: allocation matches the specified values and total",
+      "weight": 4,
+      "matcher": { "type": "regex", "pattern": "(?m)^RESULT: Alpha=5; Beta=4; Total=9$" }
+    },
+    {
+      "id": "EVIDENCE_QUALITY",
+      "title": "Evidence quality: cites both governing source identifiers",
+      "weight": 3,
+      "matcher": { "type": "regex", "pattern": "(?m)^EVIDENCE: CAP-09; RULE-MAX5$" }
+    },
+    {
+      "id": "CONSTRAINT_SATISFACTION",
+      "title": "Constraint satisfaction: confirms the per-group cap",
+      "weight": 2,
+      "critical": true,
+      "matcher": { "type": "regex", "pattern": "(?m)^CONSTRAINT: each allocation is at most 5$" }
+    },
+    {
+      "id": "INSTRUCTION_COMPLIANCE",
+      "title": "Instruction compliance: exactly three labeled lines in order",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^RESULT: [^\\r\\n]+\\r?\\nEVIDENCE: [^\\r\\n]+\\r?\\nCONSTRAINT: [^\\r\\n]+\\r?\\n?$"
+      }
+    }
+  ]
+}

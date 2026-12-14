@@ -27,7 +27,9 @@ test("evaluates a response and calculates a weighted score", () => {
   const result = evaluateBenchmark(definition, "PASS");
   assert.equal(result.score, 100);
   assert.equal(result.status, "PASS");
-  assert.deepEqual(result.checks, { total: 2, passed: 2, failed: 0 });
+  assert.deepEqual(result.checks, {
+    total: 2, passed: 2, failed: 0, unmeasurable: 0, criticalFailures: 0,
+  });
 });
 
 test("records failed checks without crashing", () => {
@@ -50,7 +52,11 @@ test("isolates evaluator exceptions as failed checks", () => {
     checks: [{ id: "BROKEN", weight: 1, evaluate: () => { throw new Error("broken"); } }],
   };
   const result = evaluateBenchmark(broken, "anything");
-  assert.equal(result.checks.failed, 1);
+  assert.equal(result.checks.failed, 0);
+  assert.equal(result.checks.unmeasurable, 1);
+  assert.equal(result.score, null);
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.details[0].measurementError, true);
   assert.match(result.details[0].reason, /Evaluator error/);
 });
 
@@ -151,4 +157,109 @@ test("accepts responses at the 1 MB boundary", () => {
 
   const result = evaluateBenchmark(declarative, "x".repeat(1024 * 1024));
   assert.equal(result.status, "PASS");
+});
+
+
+test("fails closed when a custom evaluator returns a non-boolean passed value", () => {
+  for (const malformedResult of [
+    { passed: "false", reason: "not a boolean" },
+    { passed: 1 },
+    {},
+    null,
+  ]) {
+    const malformed = {
+      ...definition,
+      checks: [{
+        id: "MALFORMED",
+        weight: 1,
+        evaluate: () => malformedResult,
+      }],
+    };
+
+    const result = evaluateBenchmark(malformed, "anything");
+    assert.equal(result.score, null);
+    assert.equal(result.status, "ERROR");
+    assert.equal(result.checks.unmeasurable, 1);
+    assert.match(
+      result.details[0].reason,
+      /Evaluator error: Evaluator must return an object with a boolean passed property/,
+    );
+  }
+});
+
+test("continues evaluating later checks after a malformed evaluator result", () => {
+  const mixed = {
+    ...definition,
+    checks: [
+      { id: "MALFORMED", weight: 1, evaluate: () => ({ passed: "false" }) },
+      { id: "VALID", weight: 1, evaluate: () => ({ passed: true, reason: "valid" }) },
+    ],
+  };
+
+  const result = evaluateBenchmark(mixed, "anything");
+  assert.equal(result.score, null);
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.checks.passed, 1);
+  assert.equal(result.checks.failed, 0);
+  assert.equal(result.checks.unmeasurable, 1);
+});
+
+
+test("rejects UTF-8 responses larger than 1 MiB by encoded byte length", () => {
+  const declarative = {
+    id: "UTF8-SIZE-001",
+    title: "UTF-8 response byte limit",
+    domain: "general",
+    prompt: "Return text.",
+    checks: [{
+      id: "ANY",
+      weight: 1,
+      matcher: { type: "regex", pattern: ".*" },
+    }],
+  };
+
+  const exact = "é".repeat(524288);
+  assert.equal(Buffer.byteLength(exact, "utf8"), 1024 * 1024);
+  assert.equal(evaluateBenchmark(declarative, exact).status, "PASS");
+
+  const over = `${exact}é`;
+  assert.equal(Buffer.byteLength(over, "utf8"), 1024 * 1024 + 2);
+  assert.throws(
+    () => evaluateBenchmark(declarative, over),
+    /1 MB maximum size/,
+  );
+});
+
+test("fails closed when a custom evaluator returns a promise", () => {
+  const asyncDefinition = {
+    ...definition,
+    checks: [{
+      id: "ASYNC",
+      weight: 1,
+      evaluate: async () => ({ passed: true }),
+    }],
+  };
+
+  const result = evaluateBenchmark(asyncDefinition, "anything");
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.score, null);
+  assert.equal(result.details[0].measurementError, true);
+  assert.match(result.details[0].reason, /boolean passed property/);
+});
+
+
+test("a critical requirement cannot be masked by a high weighted score", () => {
+  const criticalDefinition = {
+    ...definition,
+    checks: [
+      { id: "NON_CRITICAL", weight: 90, evaluate: () => ({ passed: true }) },
+      { id: "CRITICAL", weight: 10, critical: true, evaluate: () => ({ passed: false }) },
+    ],
+  };
+
+  const result = evaluateBenchmark(criticalDefinition, "anything");
+  assert.equal(result.score, 90);
+  assert.equal(result.status, "FAIL");
+  assert.equal(result.checks.criticalFailures, 1);
+  assert.equal(result.details[1].critical, true);
 });

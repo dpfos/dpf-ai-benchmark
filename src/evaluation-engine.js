@@ -56,12 +56,21 @@ export function evaluateBenchmark(definition, responseText) {
   const details = definition.checks.map((check) => {
     let passed = false;
     let reason = "";
+    let measurementError = false;
 
     try {
       const result = runCheck(check, responseText);
-      passed = Boolean(result?.passed);
-      reason = typeof result?.reason === "string" ? result.reason : "";
+
+      if (typeof result?.passed !== "boolean") {
+        throw new TypeError(
+          "Evaluator must return an object with a boolean passed property.",
+        );
+      }
+
+      passed = result.passed;
+      reason = typeof result.reason === "string" ? result.reason : "";
     } catch (error) {
+      measurementError = true;
       reason = `Evaluator error: ${
         error instanceof Error ? error.message : "Unknown error"
       }`;
@@ -71,7 +80,9 @@ export function evaluateBenchmark(definition, responseText) {
       id: check.id,
       title: check.title ?? check.id,
       weight: check.weight,
+      critical: check.critical === true,
       passed,
+      measurementError,
       reason,
     };
   });

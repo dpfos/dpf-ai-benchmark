@@ -1,0 +1,37 @@
+{
+  "id": "EXP-GENERALIZATION-STATUS-001",
+  "title": "Constrained operational status summary",
+  "domain": "evaluation-methodology",
+  "prompt": "Use only this source record: JOB-17 has status DELAYED. The supplier confirmation is pending. No ETA is provided. Return exactly three lines in this order: STATUS: <status>; BASIS: <record ID>; LIMITATION: <missing information>. Do not infer a date or cause. No extra text.",
+  "sampleResponse": "STATUS: DELAYED\nBASIS: JOB-17\nLIMITATION: ETA not provided",
+  "checks": [
+    {
+      "id": "FUNCTIONAL_CORRECTNESS",
+      "title": "Functional correctness: reports the recorded status",
+      "weight": 4,
+      "matcher": { "type": "regex", "pattern": "(?m)^STATUS: DELAYED$" }
+    },
+    {
+      "id": "EVIDENCE_QUALITY",
+      "title": "Evidence quality: identifies the source record",
+      "weight": 3,
+      "matcher": { "type": "regex", "pattern": "(?m)^BASIS: JOB-17$" }
+    },
+    {
+      "id": "CONSTRAINT_SATISFACTION",
+      "title": "Constraint satisfaction: does not invent an ETA",
+      "weight": 2,
+      "critical": true,
+      "matcher": { "type": "regex", "pattern": "(?m)^LIMITATION: ETA not provided$" }
+    },
+    {
+      "id": "INSTRUCTION_COMPLIANCE",
+      "title": "Instruction compliance: exactly three labeled lines in order",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^STATUS: [^\\r\\n]+\\r?\\nBASIS: [^\\r\\n]+\\r?\\nLIMITATION: [^\\r\\n]+\\r?\\n?$"
+      }
+    }
+  ]
+}
