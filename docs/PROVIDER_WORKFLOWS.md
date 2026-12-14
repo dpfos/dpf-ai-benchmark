@@ -67,7 +67,7 @@ The benchmark definition and evaluation call remain the same. The provider adapt
 
 ## Timeouts and caller cancellation
 
-Both adapters accept an optional `timeoutMs` constructor setting (30 seconds by default). They also accept an optional `signal` in the second argument to `generate`:
+Both adapters accept an optional `timeoutMs` constructor setting (30 seconds by default). It must be a positive safe integer no greater than 2,147,483,647 milliseconds, matching the supported timer range. They also accept an optional `signal` in the second argument to `generate`:
 
 ```js
 const controller = new AbortController();
@@ -80,7 +80,7 @@ const pending = provider.generate("Run this prompt", {
 const generated = await pending;
 ```
 
-An already-aborted signal is rejected before the network request begins. A caller-triggered abort is reported separately from a timeout.
+An already-aborted signal is rejected before the network request begins. A caller-triggered abort is reported separately from a timeout. Invalid signal-like objects are rejected before fetch is called.
 
 ## Credential setup
 
