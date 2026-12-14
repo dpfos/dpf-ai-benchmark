@@ -1,0 +1,37 @@
+{
+  "id": "EXP-SCORING-001",
+  "title": "Weighted scoring methodology experiment",
+  "domain": "scoring-methodology",
+  "prompt": "Given the values 30 and 12, calculate their sum, the difference (larger minus smaller), and their product. Return the three labeled values: SUM, DIFFERENCE, and PRODUCT. You may include a brief explanation, but each labeled value must be correct.",
+  "sampleResponse": "SUM: 42\nDIFFERENCE: 18\nPRODUCT: 360",
+  "checks": [
+    {
+      "id": "SUM_CORRECT",
+      "title": "The sum is correct",
+      "weight": 5,
+      "critical": true,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^SUM:\\s*42\\s*$"
+      }
+    },
+    {
+      "id": "DIFFERENCE_CORRECT",
+      "title": "The difference is correct",
+      "weight": 3,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^DIFFERENCE:\\s*18\\s*$"
+      }
+    },
+    {
+      "id": "PRODUCT_CORRECT",
+      "title": "The product is correct",
+      "weight": 2,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^PRODUCT:\\s*360\\s*$"
+      }
+    }
+  ]
+}
