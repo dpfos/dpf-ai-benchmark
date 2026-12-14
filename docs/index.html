@@ -22,13 +22,13 @@
   </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="./">DPF AI BENCHMARK</a><nav class="navlinks" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#benchmarks">Benchmarks</a><a href="https://github.com/dpfos/dpf-ai-benchmark">GitHub</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/ROADMAP.md">Roadmap</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/COMMUNITY.md">Community</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./">DPF AI BENCHMARK</a><nav class="navlinks" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#benchmarks">Benchmarks</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/RESULTS.md">Results</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/PROVIDER_WORKFLOWS.md">Providers</a><a href="https://github.com/dpfos/dpf-ai-benchmark">GitHub</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/ROADMAP.md">Roadmap</a><a href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/COMMUNITY.md">Community</a></nav></div></header>
 <main class="wrap">
   <div class="hero">
     <div class="eyebrow">Open source · Provider neutral · Reproducible</div>
     <h1>Evaluate AI responses with criteria you can inspect.</h1>
     <p class="lead">DPF AI Benchmark is a lightweight framework for evaluating model responses against explicit checks and weighted scoring. Start offline with deterministic fixtures, then opt into provider integrations when you are ready.</p>
-    <div class="actions"><a class="button primary" href="https://github.com/dpfos/dpf-ai-benchmark">Explore the repository ↗</a><a class="button" href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/DEMO.md">Run the walkthrough</a></div>
+    <div class="actions"><a class="button primary" href="https://github.com/dpfos/dpf-ai-benchmark">Explore the repository ↗</a><a class="button" href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/DEMO.md">Run the walkthrough</a><a class="button" href="https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/RESULTS.md">Understand results</a></div>
   </div>
   <section id="approach">
     <h2>A transparent evaluation loop</h2>
@@ -54,6 +54,7 @@ npm run benchmark</code></pre>
     <div class="bench"><strong>GEN-ARITH-001 · Basic arithmetic consistency</strong><span class="tag">Arithmetic</span></div>
     <div class="bench"><strong>GEN-EVIDENCE-001 · Evidence-bounded interpretation</strong><span class="tag">Evidence boundaries</span></div>
     <div class="bench"><strong>GEN-RESOURCE-001 · Constrained resource allocation</strong><span class="tag">Constraint handling</span></div>
+    <div class="bench"><strong>GEN-INSTRUCTION-001 · Instruction following and constraint satisfaction</strong><span class="tag">Instruction following</span></div>
     <p class="sub">These examples validate configured checks against local sample fixtures. They are not live model evaluations or universal model rankings.</p>
   </section>
   <section>
