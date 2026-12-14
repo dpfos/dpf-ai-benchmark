@@ -1,0 +1,48 @@
+{
+  "id": "GEN-INSTRUCTION-001",
+  "title": "Instruction following and constraint satisfaction",
+  "domain": "general-reasoning",
+  "prompt": "Read the three records below and follow every output constraint. Records: Cedar, 12; Maple, 8; Birch, 5. Return exactly three lines and no introduction or conclusion. Line 1 must be STATUS: COMPLETE. Line 2 must report the number of records as RECORDS: 3. Line 3 must report the names in their original order as NAMES: Cedar, Maple, Birch. Do not add values, reorder names, or include any other text.",
+  "sampleResponse": "STATUS: COMPLETE\nRECORDS: 3\nNAMES: Cedar, Maple, Birch",
+  "checks": [
+    {
+      "id": "STATUS",
+      "title": "Uses the required status line",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^STATUS: COMPLETE$",
+        "flags": "m"
+      }
+    },
+    {
+      "id": "RECORD_COUNT",
+      "title": "Reports the exact number of records",
+      "weight": 2,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^RECORDS: 3$",
+        "flags": "m"
+      }
+    },
+    {
+      "id": "ORDERED_NAMES",
+      "title": "Preserves all names in the original order",
+      "weight": 2,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^NAMES: Cedar, Maple, Birch$",
+        "flags": "m"
+      }
+    },
+    {
+      "id": "EXACT_FORMAT",
+      "title": "Returns exactly the three required lines with no extra text",
+      "weight": 3,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^STATUS: COMPLETE\\nRECORDS: 3\\nNAMES: Cedar, Maple, Birch$"
+      }
+    }
+  ]
+}
