@@ -168,6 +168,7 @@ See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended
 - [Included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md)
 - [Reproducibility and run records](./docs/REPRODUCIBILITY.md)
 - [Weighted scoring methodology experiment](./docs/SCORING_METHODOLOGY_EXPERIMENT.md)
+- [Cross-dimension evaluation experiment](./docs/CROSS_DIMENSION_EVALUATION_EXPERIMENT.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
