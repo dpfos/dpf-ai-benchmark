@@ -20,7 +20,7 @@ export class GeminiProvider extends TextGenerationProvider {
     this.timeoutMs = timeoutMs;
   }
 
-  async generate(prompt) {
+  async generate(prompt, { signal } = {}) {
     if (typeof prompt !== "string" || !prompt.trim()) {
       throw new TypeError("prompt must be a non-empty string.");
     }
@@ -33,6 +33,7 @@ export class GeminiProvider extends TextGenerationProvider {
       endpoint,
       {
         method: "POST",
+        signal,
         headers: {
           "content-type": "application/json",
           "x-goog-api-key": this.#apiKey,
