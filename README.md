@@ -56,7 +56,7 @@ The current general benchmark examples cover:
 - `GEN-EVIDENCE-001`: evidence boundaries.
 - `GEN-INSTRUCTION-001`: instruction following and constraint satisfaction.
 
-These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models.
+These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models. See the [initial audit of included benchmarks](./docs/INCLUDED_BENCHMARK_AUDIT.md) for known limitations and remediation items.
 
 ## Project structure
 
@@ -95,6 +95,7 @@ docs/
   RESULTS.md
   PROVIDER_WORKFLOWS.md
   BENCHMARK_REVIEW.md
+  INCLUDED_BENCHMARK_AUDIT.md
   REPRODUCIBILITY.md
 ```
 
@@ -147,7 +148,7 @@ A benchmark definition contains an identifier, title, domain, prompt, and weight
 
 Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
-Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) to inspect ambiguity, false positives, false negatives, scoring weights, and unintended bias.
+Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) and inspect the [current included-benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md) for known pitfalls.
 
 Avoid personal, confidential, proprietary, or domain-restricted material.
 
@@ -162,6 +163,7 @@ See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended
 - [Evaluation result format and scoring](./docs/RESULTS.md)
 - [End-to-end provider workflows](./docs/PROVIDER_WORKFLOWS.md)
 - [Benchmark review guide](./docs/BENCHMARK_REVIEW.md)
+- [Included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md)
 - [Reproducibility and run records](./docs/REPRODUCIBILITY.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
