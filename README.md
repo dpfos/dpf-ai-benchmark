@@ -54,6 +54,7 @@ The current general benchmark examples cover:
 - `GEN-ARITH-001`: arithmetic evaluation.
 - `GEN-RESOURCE-001`: resource allocation.
 - `GEN-EVIDENCE-001`: evidence boundaries.
+- `GEN-INSTRUCTION-001`: instruction following and constraint satisfaction.
 
 These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models.
 
