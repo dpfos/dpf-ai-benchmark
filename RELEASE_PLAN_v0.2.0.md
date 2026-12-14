@@ -50,7 +50,10 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 - [x] State clearly what benchmark review does and does not establish.
 - [x] Document run-record metadata, hashing guidance, sensitive-data boundaries, and live-provider reproducibility limitations.
 - [x] Complete an initial static review of all four included benchmark definitions and document concrete risks.
-- [ ] Correct the identified benchmark-definition weaknesses and add regression fixtures for positive, negative, boundary, paraphrase, and contradictory responses.
+- [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
+- [x] Add deterministic positive, negative, and adversarial regression cases.
+- [ ] Run the new regression suite and offline benchmarks on all supported Node.js versions.
+- [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
 
 ### P1: contributor experience
 
