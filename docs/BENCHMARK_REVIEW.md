@@ -68,8 +68,11 @@ A regex match is evidence that text matched a pattern. It is not, by itself, pro
 Weights express relative importance. They must not be selected merely to obtain a desired overall score.
 
 - Explain why each check has its weight.
-- Make critical requirements explicit. The current aggregate score is weighted, so a response can receive `PASS` while some checks fail.
-- If a requirement must never be offset by other checks, do not assume the aggregate threshold enforces that rule. Consider a separately documented hard-fail design in a future engine change.
+- Make critical requirements explicit with `critical: true`. A failed critical check forces `FAIL`, regardless of the weighted score.
+- Keep a check atomic: one independently observable criterion with one defensible pass/fail decision. Do not split one inseparable exact-output contract into artificial checks just to create a more granular score.
+- Use multiple checks when the requirements are genuinely distinct and can be judged independently. Give each check a documented weight rationale.
+- Treat dimensions (for example, correctness, instruction compliance, and evidence quality) as an optional authoring taxonomy, not as separate scores or a new engine abstraction. The current result contract does not define dimension-level aggregation.
+- If a benchmark measures several dimensions, avoid counting the same underlying evidence multiple times. Mark non-negotiable criteria critical rather than relying on their weight alone.
 - Test score boundaries and rounding behavior.
 - Confirm that the benchmark's interpretation explains what the score does and does not mean.
 
