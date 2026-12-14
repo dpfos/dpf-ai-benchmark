@@ -25,9 +25,13 @@ function runCheck(check, responseText) {
       MAX_REGEX_MEMORY_BYTES,
     );
 
+    const passed = expression.test(responseText);
+
     return {
-      passed: expression.test(responseText),
-      reason: `Matched configured pattern: ${check.matcher.pattern}`,
+      passed,
+      reason: passed
+        ? `Pattern matched: ${check.matcher.pattern}`
+        : `Pattern did not match: ${check.matcher.pattern}`,
     };
   } finally {
     expression?.delete();

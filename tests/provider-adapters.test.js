@@ -373,3 +373,44 @@ test("both providers keep credentials out of HTTP error messages", async () => {
     }
   }
 });
+
+
+test("both providers support caller-triggered abort signals", async () => {
+  const providers = [
+    new OpenAICompatibleProvider({
+      apiKey: "test-key",
+      model: "test-model",
+      fetchImpl: (_url, options) =>
+        new Promise((_, reject) => {
+          options.signal.addEventListener("abort", () => {
+            const error = new Error("Aborted");
+            error.name = "AbortError";
+            reject(error);
+          });
+        }),
+    }),
+    new GeminiProvider({
+      apiKey: "test-key",
+      model: "test-model",
+      fetchImpl: (_url, options) =>
+        new Promise((_, reject) => {
+          options.signal.addEventListener("abort", () => {
+            const error = new Error("Aborted");
+            error.name = "AbortError";
+            reject(error);
+          });
+        }),
+    }),
+  ];
+
+  for (const provider of providers) {
+    const controller = new AbortController();
+    const request = provider.generate("Hello", {
+      signal: controller.signal,
+    });
+
+    controller.abort();
+
+    await assert.rejects(request, /Provider request was aborted/);
+  }
+});

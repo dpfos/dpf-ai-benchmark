@@ -27,7 +27,7 @@ export class OpenAICompatibleProvider extends TextGenerationProvider {
     this.timeoutMs = timeoutMs;
   }
 
-  async generate(prompt) {
+  async generate(prompt, { signal } = {}) {
     if (typeof prompt !== "string" || !prompt.trim()) {
       throw new TypeError("prompt must be a non-empty string.");
     }
@@ -37,6 +37,7 @@ export class OpenAICompatibleProvider extends TextGenerationProvider {
       `${this.baseUrl}/chat/completions`,
       {
         method: "POST",
+        signal,
         headers: {
           "content-type": "application/json",
           authorization: `Bearer ${this.#apiKey}`,

@@ -15,8 +15,8 @@ This roadmap describes intended work, not promised release dates. Priorities may
 ## Next priorities
 
 ### 1. Usability and documentation
-- [ ] Add end-to-end examples for defining and running a benchmark.
-- [ ] Document result fields, scoring behavior, and interpretation limits.
+- [x] Add end-to-end examples for defining and running a benchmark.
+- [x] Document result fields, scoring behavior, and interpretation limits.
 - [ ] Improve error messages for invalid benchmark definitions.
 
 ### 2. Evaluation quality
@@ -26,7 +26,7 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [ ] Document how to review benchmark criteria for ambiguity and unintended bias.
 
 ### 3. Provider workflows
-- [ ] Add examples for explicitly invoking provider adapters.
+- [x] Add examples for explicitly invoking provider adapters.
 - [ ] Improve configuration guidance without storing credentials in benchmark files.
 - [ ] Explore repeatable experiment records while keeping provider calls opt-in.
 

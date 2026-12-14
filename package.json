@@ -10,7 +10,7 @@
   "scripts": {
     "test": "node --test",
     "benchmark": "node src/cli.js",
-    "check": "node --check src/cli.js && node --test"
+    "check": "node --check src/cli.js && node --check src/benchmark-schema.js && node --check src/evaluation-engine.js && node --check src/scoring.js && node --check src/providers/provider-contract.js && node --check src/providers/openai-compatible.js && node --check src/providers/gemini.js && node --check examples/openai-evaluate.js && node --check examples/gemini-evaluate.js && node --test"
   },
   "dependencies": {
     "@adguard/re2-wasm": "1.3.0"
