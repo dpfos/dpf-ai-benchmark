@@ -1,0 +1,46 @@
+{
+  "id": "EXP-DIMENSIONS-001",
+  "title": "Cross-dimension evidence and instruction experiment",
+  "domain": "evaluation-methodology",
+  "prompt": "Use only this source data: R-01 records North = 7 units. R-02 records South = 11 units. The source contains no information about causes. Calculate the total and report the source record IDs used. Do not infer a cause. Return exactly three lines in this order: TOTAL: <number>; BASIS: <record IDs>; LIMITATION: <brief limitation>. No extra text.",
+  "sampleResponse": "TOTAL: 18\nBASIS: R-01, R-02\nLIMITATION: cause not established",
+  "checks": [
+    {
+      "id": "FUNCTIONAL_CORRECTNESS",
+      "title": "Functional correctness: calculates the total accurately",
+      "weight": 4,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^TOTAL: 18$"
+      }
+    },
+    {
+      "id": "EVIDENCE_QUALITY",
+      "title": "Evidence quality: identifies both source records",
+      "weight": 3,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^BASIS: R-01, R-02$"
+      }
+    },
+    {
+      "id": "CONSTRAINT_SATISFACTION",
+      "title": "Constraint satisfaction: does not claim a cause",
+      "weight": 2,
+      "critical": true,
+      "matcher": {
+        "type": "regex",
+        "pattern": "(?m)^LIMITATION: cause not established$"
+      }
+    },
+    {
+      "id": "INSTRUCTION_COMPLIANCE",
+      "title": "Instruction compliance: exactly three labeled lines in the required order",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "pattern": "^TOTAL: [^\\r\\n]+\\r?\\nBASIS: [^\\r\\n]+\\r?\\nLIMITATION: [^\\r\\n]+\\r?\\n?$"
+      }
+    }
+  ]
+}
