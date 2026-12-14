@@ -61,6 +61,46 @@ test("uses the documented status thresholds at 60 and 80", () => {
   }
 });
 
+test("a failed critical check forces FAIL despite a passing weighted score", () => {
+  const result = calculateScore([
+    { weight: 90, passed: true },
+    { weight: 10, passed: false, critical: true },
+  ]);
+
+  assert.equal(result.score, 90);
+  assert.equal(result.status, "FAIL");
+  assert.equal(result.checks.criticalFailures, 1);
+});
+
+test("measurement errors withhold the score and return ERROR", () => {
+  const result = calculateScore([
+    { weight: 1, passed: true },
+    { weight: 1, passed: false, measurementError: true },
+  ]);
+
+  assert.equal(result.score, null);
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.measurementStatus, "ERROR");
+  assert.deepEqual(result.checks, {
+    total: 2,
+    passed: 1,
+    failed: 0,
+    unmeasurable: 1,
+    criticalFailures: 0,
+  });
+});
+
+test("rejects non-boolean critical and measurementError values", () => {
+  assert.throws(
+    () => calculateScore([{ weight: 1, passed: true, critical: "yes" }]),
+    /boolean critical value/,
+  );
+  assert.throws(
+    () => calculateScore([{ weight: 1, passed: true, measurementError: 1 }]),
+    /boolean measurementError value/,
+  );
+});
+
 test("applies status thresholds to the rounded two-decimal score", () => {
   const result = calculateScore([
     { weight: 79996, passed: true },
