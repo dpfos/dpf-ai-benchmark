@@ -1,6 +1,6 @@
 # Benchmark Reliability and Reviewer Agreement Protocol
 
-Status: protocol and synthetic rehearsal cases only. No human-review observations have been collected.
+Status: protocol and synthetic rehearsal cases only. No human-review observations have been collected. The automated rehearsal suite is intentionally separate from the default benchmark CLI catalogue.
 
 ## Objective
 
