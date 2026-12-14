@@ -75,6 +75,7 @@ benchmarks/
   general/
     arithmetic.json
     evidence-boundaries.json
+    instruction-following.json
     resource-allocation.json
 
 tests/
@@ -86,6 +87,9 @@ tests/
 docs/
   SECURITY.md
   CONTRIBUTING.md
+  DEMO.md
+  RESULTS.md
+  PROVIDER_WORKFLOWS.md
 ```
 
 ## Optional provider adapters
@@ -144,6 +148,7 @@ Avoid personal, confidential, proprietary, or domain-restricted material.
 - [Project roadmap](./ROADMAP.md)
 - [Evaluation walkthrough](./docs/DEMO.md)
 - [Evaluation result format and scoring](./docs/RESULTS.md)
+- [End-to-end provider workflows](./docs/PROVIDER_WORKFLOWS.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
