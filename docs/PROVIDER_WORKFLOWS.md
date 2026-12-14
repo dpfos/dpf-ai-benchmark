@@ -6,8 +6,13 @@ The examples below are illustrative. They require a provider account, a valid mo
 
 ## OpenAI-compatible adapter
 
-Create a local script such as `examples/openai-evaluate.js`:
+Run the included example script:
 
+```bash
+node examples/openai-evaluate.js
+```
+
+The script in `examples/openai-evaluate.js` contains the complete implementation. Its core flow is:
 ```js
 import { OpenAICompatibleProvider } from "../src/providers/openai-compatible.js";
 import { evaluateBenchmark } from "../src/evaluation-engine.js";
@@ -47,7 +52,7 @@ console.log({
 
 ## Gemini adapter
 
-Replace the provider import and construction with:
+Run `node examples/gemini-evaluate.js`. The included script uses the same benchmark and evaluation flow with the Gemini adapter. Its provider setup is:
 
 ```js
 import { GeminiProvider } from "../src/providers/gemini.js";
