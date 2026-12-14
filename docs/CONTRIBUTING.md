@@ -12,7 +12,7 @@ Thank you for your interest in contributing to DPF AI Benchmark.
 
 ## Development requirements
 
-- Node.js 20 or newer
+- Node.js 22, 24, or 26 (supported LTS release lines)
 - npm
 
 The project has no required runtime dependency installation step.
@@ -53,3 +53,46 @@ Never include real credentials in tests, examples, logs, or commits.
 Do not submit private DPF OS source code, internal football-domain material, production data, private datasets, or content copied from restricted sources.
 
 Contributions must preserve the independent clean-room scope of this repository.
+
+## Benchmark definition format
+
+Add a JSON file under `benchmarks/`. The CLI discovers JSON benchmark files
+recursively, so adding a benchmark does not require editing `src/cli.js`.
+
+Each offline benchmark must include:
+
+- A unique benchmark `id`.
+- A clear `title`, `domain`, and `prompt`.
+- A `sampleResponse` used only as a deterministic local fixture.
+- A non-empty `checks` array with unique IDs and positive finite weights.
+- Exactly one check strategy: a JavaScript evaluator for programmatic tests,
+  or a declarative matcher for JSON definitions.
+
+JSON definitions should use the declarative regex matcher:
+
+```json
+{
+  "id": "EXAMPLE-001",
+  "title": "Example",
+  "domain": "general",
+  "prompt": "Return the word PASS.",
+  "sampleResponse": "PASS",
+  "checks": [
+    {
+      "id": "CONTAINS_PASS",
+      "title": "Contains PASS",
+      "weight": 1,
+      "matcher": {
+        "type": "regex",
+        "pattern": "PASS",
+        "flags": "i"
+      }
+    }
+  ]
+}
+```
+
+The matcher is data, not executable JavaScript. Do not use `eval`, dynamic
+imports, or code generation to interpret benchmark files. Keep regular
+expressions short and simple; avoid patterns with potentially catastrophic
+backtracking. Review all benchmark definitions before adding them.

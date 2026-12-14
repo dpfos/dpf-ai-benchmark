@@ -53,3 +53,45 @@ test("isolates evaluator exceptions as failed checks", () => {
   assert.equal(result.checks.failed, 1);
   assert.match(result.details[0].reason, /Evaluator error/);
 });
+
+test("evaluates declarative regex matchers from benchmark definitions", () => {
+  const declarative = {
+    id: "DECL-001",
+    title: "Declarative check",
+    domain: "general",
+    prompt: "Return PASS.",
+    checks: [{
+      id: "PASS",
+      weight: 1,
+      matcher: {
+        type: "regex",
+        pattern: "^PASS$",
+      },
+    }],
+  };
+
+  const result = evaluateBenchmark(declarative, "PASS");
+  assert.equal(result.score, 100);
+  assert.equal(result.status, "PASS");
+});
+
+test("fails a declarative check when its pattern does not match", () => {
+  const declarative = {
+    id: "DECL-002",
+    title: "Declarative mismatch",
+    domain: "general",
+    prompt: "Return PASS.",
+    checks: [{
+      id: "PASS",
+      weight: 1,
+      matcher: {
+        type: "regex",
+        pattern: "^PASS$",
+      },
+    }],
+  };
+
+  const result = evaluateBenchmark(declarative, "FAIL");
+  assert.equal(result.score, 0);
+  assert.equal(result.status, "FAIL");
+});

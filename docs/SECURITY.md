@@ -39,3 +39,12 @@ Do not include real credentials, personal information, or confidential datasets 
 ## Response
 
 Reports will be reviewed by the project owner. Please allow reasonable time for investigation and remediation before public disclosure.
+
+## Benchmark definition safety
+
+- JSON benchmark files are treated as data and are never evaluated as JavaScript.
+- Declarative regular-expression matchers are limited in length and supported flags.
+- Keep regular expressions simple. Avoid nested ambiguous quantifiers and other
+  patterns that may cause excessive backtracking.
+- Review benchmark files before accepting contributions. Do not load benchmark
+  definitions from untrusted sources into automated evaluation services.
