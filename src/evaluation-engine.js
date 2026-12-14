@@ -56,6 +56,7 @@ export function evaluateBenchmark(definition, responseText) {
   const details = definition.checks.map((check) => {
     let passed = false;
     let reason = "";
+    let measurementError = false;
 
     try {
       const result = runCheck(check, responseText);
@@ -69,6 +70,7 @@ export function evaluateBenchmark(definition, responseText) {
       passed = result.passed;
       reason = typeof result.reason === "string" ? result.reason : "";
     } catch (error) {
+      measurementError = true;
       reason = `Evaluator error: ${
         error instanceof Error ? error.message : "Unknown error"
       }`;
@@ -78,7 +80,9 @@ export function evaluateBenchmark(definition, responseText) {
       id: check.id,
       title: check.title ?? check.id,
       weight: check.weight,
+      critical: check.critical === true,
       passed,
+      measurementError,
       reason,
     };
   });
