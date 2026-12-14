@@ -61,6 +61,10 @@ These examples use deterministic evaluation criteria. Their scores should not be
 ## Project structure
 
 ```text
+examples/
+  openai-evaluate.js
+  gemini-evaluate.js
+
 src/
   benchmark-schema.js
   evaluation-engine.js
