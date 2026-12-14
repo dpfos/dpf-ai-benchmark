@@ -52,7 +52,7 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 - [x] Complete an initial static review of all four included benchmark definitions and document concrete risks.
 - [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
 - [x] Add deterministic positive, negative, and adversarial regression cases.
-- [ ] Run the new regression suite and offline benchmarks on all supported Node.js versions.
+- [x] Run the new regression suite and offline benchmarks on Node.js 22, 24, and 26 in CI (workflow run #36 passed).
 - [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
 
 ### P1: contributor experience
