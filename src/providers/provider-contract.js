@@ -60,10 +60,6 @@ export async function requestProviderJson(
     controller.abort();
   };
 
-  if (externalSignal?.aborted) {
-    throw new Error("Provider request was aborted.");
-  }
-
   externalSignal?.addEventListener("abort", abortFromExternalSignal, { once: true });
 
   const timer = setTimeout(() => {
