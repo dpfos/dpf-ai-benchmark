@@ -34,7 +34,7 @@ function runCheck(check, responseText) {
   }
 }
 
-export function evaluateBenchmark(definition, responseText) {
+export function evaluateBenchmark(definition, responseText, { allowTrustedEvaluators = false } = {}) {
   const validation = validateBenchmark(definition);
 
   if (!validation.valid) {
@@ -43,6 +43,15 @@ export function evaluateBenchmark(definition, responseText) {
 
   if (typeof responseText !== "string") {
     throw new TypeError("responseText must be a string.");
+  }
+
+  const hasCustomEvaluator = definition.checks.some(
+    (check) => typeof check?.evaluate === "function",
+  );
+  if (hasCustomEvaluator && allowTrustedEvaluators !== true) {
+    throw new TypeError(
+      "Custom JavaScript evaluators are trusted-only. Set allowTrustedEvaluators: true only for code you trust.",
+    );
   }
 
   if (Buffer.byteLength(responseText, "utf8") > MAX_RESPONSE_BYTES) {
