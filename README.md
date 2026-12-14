@@ -94,6 +94,8 @@ docs/
   DEMO.md
   RESULTS.md
   PROVIDER_WORKFLOWS.md
+  BENCHMARK_REVIEW.md
+  REPRODUCIBILITY.md
 ```
 
 ## Optional provider adapters
@@ -145,7 +147,13 @@ A benchmark definition contains an identifier, title, domain, prompt, and weight
 
 Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
+Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) to inspect ambiguity, false positives, false negatives, scoring weights, and unintended bias.
+
 Avoid personal, confidential, proprietary, or domain-restricted material.
+
+## Recording evaluations
+
+See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended metadata to preserve when comparing runs. This is documentation guidance; the current engine does not yet emit the full archival record automatically.
 
 ## Roadmap and walkthrough
 
@@ -153,6 +161,8 @@ Avoid personal, confidential, proprietary, or domain-restricted material.
 - [Evaluation walkthrough](./docs/DEMO.md)
 - [Evaluation result format and scoring](./docs/RESULTS.md)
 - [End-to-end provider workflows](./docs/PROVIDER_WORKFLOWS.md)
+- [Benchmark review guide](./docs/BENCHMARK_REVIEW.md)
+- [Reproducibility and run records](./docs/REPRODUCIBILITY.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
