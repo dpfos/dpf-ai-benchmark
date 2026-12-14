@@ -64,7 +64,7 @@ The file `tests/included-benchmarks.test.js` exercises positive and adversarial 
 - [x] Reject duplicate and contradictory resource allocations.
 - [x] Support LF/CRLF and optional terminal newline for instruction output.
 - [x] Add positive, negative, and adversarial regression cases.
-- [ ] Run the complete test suite and offline benchmarks locally or in CI on all supported Node.js versions.
+- [x] Run the complete test suite and offline benchmarks in CI on Node.js 22, 24, and 26 (workflow run #36 passed).
 - [ ] Obtain independent review.
 
 Until the final two items are complete, this work should be treated as remediated candidate definitions, not benchmark certification.
