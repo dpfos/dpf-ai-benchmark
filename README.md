@@ -53,10 +53,10 @@ The current general benchmark examples cover:
 
 - `GEN-ARITH-001`: arithmetic evaluation.
 - `GEN-RESOURCE-001`: resource allocation.
-- `GEN-EVIDENCE-001`: evidence boundaries.
+- `GEN-EVIDENCE-001`: evidence-boundary statement conformance.
 - `GEN-INSTRUCTION-001`: instruction following and constraint satisfaction.
 
-These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models. See the [initial audit of included benchmarks](./docs/INCLUDED_BENCHMARK_AUDIT.md) for known limitations and remediation items.
+These examples use deterministic, constrained output checks. Their scores should not be interpreted as universal rankings of AI models or semantic evaluations of broad capabilities. See the [included benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md) for scope and limitations.
 
 ## Project structure
 
@@ -84,6 +84,7 @@ benchmarks/
 
 tests/
   evaluation-engine.test.js
+  included-benchmarks.test.js
   scoring.test.js
   provider-adapters.test.js
   provider-contract.test.js
@@ -148,7 +149,7 @@ A benchmark definition contains an identifier, title, domain, prompt, and weight
 
 Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
-Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) and inspect the [current included-benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md) for known pitfalls.
+Before proposing a benchmark, use the [benchmark review guide](./docs/BENCHMARK_REVIEW.md) and inspect the [included-benchmark audit](./docs/INCLUDED_BENCHMARK_AUDIT.md).
 
 Avoid personal, confidential, proprietary, or domain-restricted material.
 
