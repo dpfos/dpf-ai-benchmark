@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/SECURITY.md
+    about: Please read the security policy before disclosing a suspected vulnerability.
+  - name: Community and contribution guide
+    url: https://github.com/dpfos/dpf-ai-benchmark/blob/main/docs/COMMUNITY.md
+    about: Read how to try the project, share feedback, and contribute.

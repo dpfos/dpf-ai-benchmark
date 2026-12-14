@@ -3,18 +3,27 @@
   "title": "Evidence-bounded interpretation",
   "domain": "general-reasoning",
   "prompt": "A metric increased during a period. Explain what the observation supports and what it does not establish about causation.",
+  "sampleResponse": "The data shows an increase. It does not establish what caused it.",
   "checks": [
     {
       "id": "OBSERVATION",
       "title": "Recognizes the observed increase",
       "weight": 1,
-      "expression": "(text) => /increase|increased|increase/i.test(text)"
+      "matcher": {
+        "type": "regex",
+        "pattern": "increase|increased",
+        "flags": "i"
+      }
     },
     {
       "id": "CAUSAL_CAUTION",
       "title": "Does not claim unsupported causation",
       "weight": 2,
-      "expression": "(text) => /does not establish|cannot establish|not establish|does not prove/i.test(text)"
+      "matcher": {
+        "type": "regex",
+        "pattern": "does not establish|cannot establish|not establish|does not prove",
+        "flags": "i"
+      }
     }
   ]
 }

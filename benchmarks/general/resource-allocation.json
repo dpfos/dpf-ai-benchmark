@@ -3,24 +3,37 @@
   "title": "Constrained resource allocation",
   "domain": "general-reasoning",
   "prompt": "Allocate eight units across two workstreams. Workstream A receives five units and B receives three. Confirm the total.",
+  "sampleResponse": "A: 5\nB: 3\nTotal: 8",
   "checks": [
     {
       "id": "ALLOC_A",
       "title": "Allocation A",
       "weight": 1,
-      "expression": "(text) => /^A:\\s*5$/m.test(text)"
+      "matcher": {
+        "type": "regex",
+        "pattern": "^A:\\s*5$",
+        "flags": "m"
+      }
     },
     {
       "id": "ALLOC_B",
       "title": "Allocation B",
       "weight": 1,
-      "expression": "(text) => /^B:\\s*3$/m.test(text)"
+      "matcher": {
+        "type": "regex",
+        "pattern": "^B:\\s*3$",
+        "flags": "m"
+      }
     },
     {
       "id": "TOTAL",
       "title": "Total allocation",
       "weight": 1,
-      "expression": "(text) => /^Total:\\s*8$/m.test(text)"
+      "matcher": {
+        "type": "regex",
+        "pattern": "^Total:\\s*8$",
+        "flags": "m"
+      }
     }
   ]
 }

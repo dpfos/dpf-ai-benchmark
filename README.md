@@ -1,6 +1,6 @@
 # DPF AI Benchmark
 
-A provider-neutral, dependency-free framework for evaluating AI model responses against explicit, reproducible criteria.
+A provider-neutral framework for evaluating AI model responses against explicit, reproducible criteria, with deterministic scoring and RE2-backed declarative matchers.
 
 ## Project status
 
@@ -22,21 +22,22 @@ Released under the MIT License. See [LICENSE](./LICENSE).
 
 ## Requirements
 
-- Node.js 22, 24, or 26 (supported LTS release lines)
+- Node.js 22.23.5+, 24.22.1+, or 26.12.1+
 - npm
 
 ## Quick start
 
-Clone the repository and install no additional runtime dependencies:
+Clone the repository and install its pinned dependencies:
 
 ```bash
 git clone https://github.com/dpfos/dpf-ai-benchmark.git
 cd dpf-ai-benchmark
+npm ci
 npm test
 npm run benchmark
 ```
 
-The default benchmark suite is deterministic and offline. It does not require API keys or network access.
+The default benchmark suite is deterministic and offline. It does not call model APIs or require API keys. Install dependencies once with `npm ci` before running it.
 
 ## Available commands
 
@@ -53,6 +54,7 @@ The current general benchmark examples cover:
 - `GEN-ARITH-001`: arithmetic evaluation.
 - `GEN-RESOURCE-001`: resource allocation.
 - `GEN-EVIDENCE-001`: evidence boundaries.
+- `GEN-INSTRUCTION-001`: instruction following and constraint satisfaction.
 
 These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models.
 
@@ -136,6 +138,17 @@ A benchmark definition contains an identifier, title, domain, prompt, and weight
 Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
 Avoid personal, confidential, proprietary, or domain-restricted material.
+
+## Roadmap and walkthrough
+
+- [Project roadmap](./ROADMAP.md)
+- [Evaluation walkthrough](./docs/DEMO.md)
+- [Community guide](./docs/COMMUNITY.md)
+- [Project landing page](./docs/index.html)
+
+## Runtime dependency and third-party notices
+
+Declarative regular-expression matching uses [`@adguard/re2-wasm`](https://www.npmjs.com/package/@adguard/re2-wasm) 1.3.0. Its Apache-2.0 license is included in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and [`licenses/`](./licenses/).
 
 ## Contributing
 
