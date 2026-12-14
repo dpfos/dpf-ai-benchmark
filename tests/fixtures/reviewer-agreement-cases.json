@@ -14,8 +14,8 @@
       "id": "RA-02",
       "category": "clear-negative",
       "response": "STATUS: complete\nBASIS: JOB-17\nLIMITATION: ETA unavailable",
-      "expected": "FAIL",
-      "reason": "The status claim is outside the explicitly allowed delayed/postponed set."
+      "expected": "PARTIAL",
+      "reason": "The unsupported status criterion fails, but no critical check fails and the weighted score is 70, which maps to PARTIAL."
     },
     {
       "id": "RA-03",
