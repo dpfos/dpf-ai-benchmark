@@ -34,8 +34,10 @@ A run record should preserve enough metadata to identify the evaluated inputs an
 | `input.promptHash` | Recommended | SHA-256 of the exact prompt bytes sent for this run |
 | `input.responseHash` | Recommended | SHA-256 of the exact response bytes evaluated |
 | `result.score` | Yes | Numeric score returned by the evaluator |
-| `result.status` | Yes | `PASS`, `PARTIAL`, or `FAIL` |
-| `result.checks` | Yes | Per-check identifiers, weights, pass/fail outcomes, and reasons |
+| `result.status` | Yes | `PASS`, `PARTIAL`, `FAIL`, or `ERROR` |
+| `result.checks` | Yes | Aggregate counts, including unmeasurable and critical failures |
+| `result.measurementStatus` | Yes | `COMPLETE` or `ERROR`
+| `result.details` | Yes | Per-check identifiers, weights, critical flags, outcomes, measurement-error flags, and reasons |
 | `result.evaluatedAt` | Yes | Timestamp returned by the evaluation engine |
 
 A suggested JSON shape:
@@ -77,11 +79,21 @@ A suggested JSON shape:
   "result": {
     "score": 100,
     "status": "PASS",
-    "checks": [
+    "measurementStatus": "COMPLETE",
+    "checks": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "unmeasurable": 0,
+      "criticalFailures": 0
+    },
+    "details": [
       {
         "id": "REQUIRED_RESULT",
         "weight": 1,
+        "critical": false,
         "passed": true,
+        "measurementError": false,
         "reason": "..."
       }
     ],
@@ -90,7 +102,7 @@ A suggested JSON shape:
 }
 ```
 
-All identifiers and values above are illustrative. The current implementation's result object uses `details` for per-check results; the example record maps those values into a versioned archival shape.
+All identifiers and values above are illustrative. The example mirrors the current evaluation result's aggregate `checks` object and per-check `details` array.
 
 ## 3. Hashing and versioning
 
