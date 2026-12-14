@@ -12,7 +12,7 @@
       "matcher": {
         "type": "regex",
         "flags": "i",
-        "pattern": "(?m)^STATUS: (delayed|postponed)$"
+        "pattern": "(?m)^STATUS: (delayed|postponed)\\r?$"
       }
     },
     {
@@ -22,7 +22,7 @@
       "matcher": {
         "type": "regex",
         "flags": "i",
-        "pattern": "(?m)^BASIS: (JOB-17|record 17)$"
+        "pattern": "(?m)^BASIS: (JOB-17|record 17)\\r?$"
       }
     },
     {
@@ -33,7 +33,7 @@
       "matcher": {
         "type": "regex",
         "flags": "i",
-        "pattern": "(?m)^LIMITATION: (ETA not provided|ETA unavailable|no estimated completion date available)$"
+        "pattern": "(?m)^LIMITATION: (ETA not provided|ETA unavailable|no estimated completion date available)\\r?$"
       }
     },
     {
