@@ -41,7 +41,7 @@ Each check has a positive finite weight. A passing check contributes its full we
 score = (sum of weights for passing checks / sum of all check weights) * 100
 ```
 
-The score is rounded to two decimal places. The current status thresholds are:
+The score is rounded to two decimal places before the status threshold is applied. Consequently, a raw score that rounds to 80.00 receives `PASS`. The current status thresholds are:
 
 | Score | Status |
 |---:|---|
