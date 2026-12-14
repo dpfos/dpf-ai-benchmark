@@ -47,6 +47,19 @@ Reviewed the prompt, sample response, declarative checks, weights, and likely fa
 
 **Regression cases:** LF, CRLF, and final-newline variants pass; extra and reordered lines fail.
 
+## Adversarial case matrix
+
+The automated matrix in `tests/included-benchmarks.test.js` records accepted transport/whitespace boundaries and rejected counterexamples for each included definition. The expected decisions are intentionally tied to each prompt's exact-output contract:
+
+| Benchmark | Accepted boundaries | Rejected counterexamples | Known trade-off |
+|---|---|---|---|
+| GEN-ARITH-001 | CRLF, terminal newline, extra spaces after labels | Case changes, extra explanation, prose paraphrase | Correct arithmetic expressed in prose is rejected because the prompt requires exact lines. |
+| GEN-EVIDENCE-001 | Case-insensitive labels, CRLF, terminal newline | Established causation, alternative observation, prose paraphrase | Tests conformance to the requested statement, not whether the statement is true or causally reasoned. |
+| GEN-RESOURCE-001 | CRLF, terminal newline, permitted label spacing | Duplicate allocation, wrong total, number words | Equivalent prose allocation is rejected by the explicit format requirement. |
+| GEN-INSTRUCTION-001 | CRLF and terminal newline | Reordered names, extra line, case changes | Strictness is intentional because the prompt specifies exact lines and values. |
+
+These are deterministic fixture expectations, not estimates of real-world false-positive or false-negative rates. The suite does not contain independently authored model responses.
+
 ## Cross-benchmark limitations
 
 1. These benchmarks deliberately use constrained response formats and declarative matching. They are not semantic evaluators for broad capabilities such as reasoning, truthfulness, or causal inference.
