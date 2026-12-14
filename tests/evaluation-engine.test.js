@@ -73,6 +73,7 @@ test("evaluates declarative regex matchers from benchmark definitions", () => {
   const result = evaluateBenchmark(declarative, "PASS");
   assert.equal(result.score, 100);
   assert.equal(result.status, "PASS");
+  assert.match(result.details[0].reason, /^Pattern matched:/);
 });
 
 test("fails a declarative check when its pattern does not match", () => {
@@ -94,6 +95,7 @@ test("fails a declarative check when its pattern does not match", () => {
   const result = evaluateBenchmark(declarative, "FAIL");
   assert.equal(result.score, 0);
   assert.equal(result.status, "FAIL");
+  assert.match(result.details[0].reason, /^Pattern did not match:/);
 });
 
 test("evaluates potentially expensive patterns using RE2", () => {
