@@ -40,14 +40,16 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 ### P1: provider workflow examples
 
 - [x] Add runnable examples for both provider adapters, backed by mocked adapter and cancellation tests.
-- [ ] Document required configuration and credential handling without embedding secrets in files.
-- [ ] Keep all provider network calls out of the default offline benchmark command.
+- [x] Document required configuration and credential handling without embedding secrets in files.
+- [x] Keep all provider network calls out of the default offline benchmark command.
 
 ### P1: benchmark quality
 
 - [ ] Add a small number of domain-neutral examples only where criteria are deterministic and independently reviewable.
-- [ ] Add guidance for reviewing ambiguity, false positives, false negatives, and unintended bias.
-- [ ] State clearly what each benchmark does and does not measure.
+- [x] Add guidance for reviewing ambiguity, false positives, false negatives, scoring weights, and unintended bias.
+- [x] State clearly what benchmark review does and does not establish.
+- [x] Document run-record metadata, hashing guidance, sensitive-data boundaries, and live-provider reproducibility limitations.
+- [ ] Validate the review guide against all four included benchmark definitions and add documented positive/negative/boundary cases.
 
 ### P1: contributor experience
 
