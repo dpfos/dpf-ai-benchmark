@@ -24,10 +24,10 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 
 ### P0: usability and contract clarity
 
-- [ ] Add a complete example showing how to define, load, evaluate, and inspect a benchmark result.
-- [ ] Document the evaluation result schema, score calculation, pass/fail status, and error behavior.
+- [x] Add runnable OpenAI-compatible and Gemini examples that define, invoke, and evaluate a response.
+- [x] Document the evaluation result schema, score calculation, pass/fail status, and error behavior.
 - [ ] Improve invalid-definition and CLI error messages where tests demonstrate ambiguity.
-- [ ] Document the distinction between offline fixture evaluation and evaluation of live provider responses.
+- [x] Document the distinction between offline fixture evaluation and evaluation of live provider responses.
 
 ### P0: correctness and security
 
@@ -39,7 +39,7 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 
 ### P1: provider workflow examples
 
-- [ ] Add explicit, mocked examples for invoking the OpenAI-compatible and Gemini adapters.
+- [x] Add runnable examples for both provider adapters, backed by mocked adapter and cancellation tests.
 - [ ] Document required configuration and credential handling without embedding secrets in files.
 - [ ] Keep all provider network calls out of the default offline benchmark command.
 
