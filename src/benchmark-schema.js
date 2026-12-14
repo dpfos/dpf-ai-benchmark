@@ -107,6 +107,10 @@ export function validateBenchmark(definition) {
         errors.push(`checks[${index}].weight must be a positive finite number.`);
       }
 
+      if (check.critical !== undefined && typeof check.critical !== "boolean") {
+        errors.push(`checks[${index}].critical must be a boolean when provided.`);
+      }
+
       const hasEvaluator = typeof check.evaluate === "function";
       const hasMatcher = check.matcher !== undefined;
 
