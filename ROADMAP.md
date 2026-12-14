@@ -23,12 +23,13 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [x] Add an instruction-following benchmark with explicit output and constraint checks.
 - [ ] Add more domain-neutral benchmark examples with explicit expected behavior.
 - [ ] Add boundary and adversarial test cases for scoring and matcher behavior.
-- [ ] Document how to review benchmark criteria for ambiguity and unintended bias.
+- [x] Document how to review benchmark criteria for ambiguity, false positives, false negatives, and unintended bias.
+- [x] Document recommended run metadata and the limits of live-provider reproducibility.
 
 ### 3. Provider workflows
 - [x] Add examples for explicitly invoking provider adapters.
 - [ ] Improve configuration guidance without storing credentials in benchmark files.
-- [ ] Explore repeatable experiment records while keeping provider calls opt-in.
+- [x] Define a recommended run-record format while keeping provider calls opt-in. Automated run-record generation remains future work.
 
 ### 4. Community and maintenance
 - [ ] Gather feedback from early users and contributors.
