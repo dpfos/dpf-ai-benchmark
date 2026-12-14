@@ -25,6 +25,8 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [ ] Add boundary and adversarial test cases for scoring and matcher behavior.
 - [x] Document how to review benchmark criteria for ambiguity, false positives, false negatives, and unintended bias.
 - [x] Document recommended run metadata and the limits of live-provider reproducibility.
+- [x] Complete an initial static audit of all four included benchmark definitions.
+- [ ] Correct the audit findings and add documented positive, negative, boundary, paraphrase, and contradictory-response fixtures.
 
 ### 3. Provider workflows
 - [x] Add examples for explicitly invoking provider adapters.
