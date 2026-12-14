@@ -238,3 +238,19 @@ test("rejects a benchmark with more than 100 checks", () => {
   assert.equal(result.valid, false);
   assert.match(result.errors.join(" "), /no more than 100 items/);
 });
+
+
+test("accepts a boolean critical flag and rejects non-boolean values", () => {
+  const accepted = validateBenchmark({
+    ...validDefinition,
+    checks: [{ ...validDefinition.checks[0], critical: true }],
+  });
+  assert.equal(accepted.valid, true);
+
+  const rejected = validateBenchmark({
+    ...validDefinition,
+    checks: [{ ...validDefinition.checks[0], critical: "yes" }],
+  });
+  assert.equal(rejected.valid, false);
+  assert.match(rejected.errors.join(" "), /critical must be a boolean/);
+});
