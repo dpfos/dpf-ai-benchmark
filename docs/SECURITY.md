@@ -50,6 +50,7 @@ Reports will be reviewed by the project owner. Please allow reasonable time for 
 - Matcher input is limited to 1 MiB (1 MB).
 - RE2's match-memory limit is configured with an 8 MiB `maxMem` value. This is not a cap on the WebAssembly instance's fixed memory footprint.
 - RE2 instances must be released with `delete()` after use.
+- Provider request timeouts must be positive safe integers within the Node.js timer range (maximum 2,147,483,647 ms). Caller-provided abort signals are validated before the request starts.
 - RE2 does not support backreferences or lookahead/lookbehind assertions.
   Unsupported expressions are rejected; there is no JavaScript RegExp fallback.
 - RE2 requires Unicode mode. The implementation adds the `u` flag when omitted.
