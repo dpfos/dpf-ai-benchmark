@@ -32,7 +32,9 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [x] Add a controlled paraphrase and matcher-boundary robustness experiment without weakening exact-output benchmark contracts.
 - [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
 - [x] Add deterministic positive, negative, and adversarial regression cases for the four included definitions.
+- [x] Define a blinded human-review and adjudication protocol with synthetic rehearsal cases; collecting real reviewer observations remains future work.
 - [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
+- [ ] Collect independent human ratings and report reviewer agreement for selected benchmark versions.
 
 ### 3. Provider workflows
 - [x] Add examples for explicitly invoking provider adapters.
