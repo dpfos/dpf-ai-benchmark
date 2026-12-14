@@ -63,7 +63,7 @@ Each item in `details` reports:
 
 For declarative regex matchers, the reason states whether the configured pattern matched. For programmatic evaluators, the reason is supplied by the evaluator when it returns a string reason.
 
-If a programmatic evaluator throws, the error is isolated to that check: the check is recorded as failed and its reason begins with `Evaluator error:`. The evaluation continues for the remaining checks.
+If a check evaluator or matcher throws, the error is isolated to that check: the check is recorded as failed and its reason begins with `Evaluator error:`. The evaluation continues for the remaining checks.
 
 ## Validation and input limits
 
