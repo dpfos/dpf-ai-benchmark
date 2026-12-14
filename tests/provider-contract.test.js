@@ -109,3 +109,52 @@ test("requestProviderJson rejects a non-function fetch implementation", async ()
     /fetchImpl must be a function/,
   );
 });
+
+
+test("requestProviderJson rejects a declared response larger than the byte limit", async () => {
+  let bodyRead = false;
+  const fetchImpl = async () => ({
+    ok: true,
+    headers: new Headers({ "content-length": "1048577" }),
+    body: {
+      getReader() {
+        bodyRead = true;
+        throw new Error("Body must not be read");
+      },
+    },
+  });
+
+  await assert.rejects(
+    requestProviderJson(fetchImpl, "https://example.test", {}, 1000),
+    /Provider response exceeds the maximum size of 1048576 bytes/,
+  );
+  assert.equal(bodyRead, false);
+});
+
+test("requestProviderJson enforces the response limit while streaming without content-length", async () => {
+  let cancelled = false;
+  const fetchImpl = async () => ({
+    ok: true,
+    headers: new Headers(),
+    body: {
+      getReader() {
+        let sent = false;
+        return {
+          async read() {
+            if (sent) return { done: true };
+            sent = true;
+            return { done: false, value: new Uint8Array(1_048_577) };
+          },
+          async cancel() { cancelled = true; },
+          releaseLock() {},
+        };
+      },
+    },
+  });
+
+  await assert.rejects(
+    requestProviderJson(fetchImpl, "https://example.test", {}, 1000),
+    /Provider response exceeds the maximum size of 1048576 bytes/,
+  );
+  assert.equal(cancelled, true);
+});
