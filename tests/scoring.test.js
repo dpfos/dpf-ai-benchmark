@@ -40,3 +40,33 @@ test("rejects a non-finite total weight", () => {
     /positive and finite/,
   );
 });
+
+
+test("uses the documented status thresholds at 60 and 80", () => {
+  const cases = [
+    { passedWeight: 59, totalWeight: 100, score: 59, status: "FAIL" },
+    { passedWeight: 60, totalWeight: 100, score: 60, status: "PARTIAL" },
+    { passedWeight: 79, totalWeight: 100, score: 79, status: "PARTIAL" },
+    { passedWeight: 80, totalWeight: 100, score: 80, status: "PASS" },
+  ];
+
+  for (const item of cases) {
+    const result = calculateScore([
+      { weight: item.passedWeight, passed: true },
+      { weight: item.totalWeight - item.passedWeight, passed: false },
+    ]);
+
+    assert.equal(result.score, item.score);
+    assert.equal(result.status, item.status);
+  }
+});
+
+test("applies status thresholds to the rounded two-decimal score", () => {
+  const result = calculateScore([
+    { weight: 79996, passed: true },
+    { weight: 20004, passed: false },
+  ]);
+
+  assert.equal(result.score, 80);
+  assert.equal(result.status, "PASS");
+});
