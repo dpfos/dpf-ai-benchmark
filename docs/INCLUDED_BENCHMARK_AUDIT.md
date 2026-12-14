@@ -1,6 +1,6 @@
 # Included Benchmark Audit
 
-Status: initial static review of the four checked-in benchmark definitions. This is a maintainer review artifact, not an empirical study of model performance. No model APIs were called and no external model outputs were collected.
+Status: initial static audit completed and the identified definition-level issues have been remediated in this branch with deterministic regression tests. This is not an empirical study of model performance. No model APIs were called and no external model outputs were collected.
 
 ## Review scope
 
@@ -11,104 +11,60 @@ Reviewed the prompt, sample response, declarative checks, weights, and likely fa
 - `GEN-INSTRUCTION-001` — `benchmarks/general/instruction-following.json`
 - `GEN-RESOURCE-001` — `benchmarks/general/resource-allocation.json`
 
-The review applies the principles in [BENCHMARK_REVIEW.md](./BENCHMARK_REVIEW.md). Findings below should be resolved with regression cases before the benchmark definitions are treated as stable examples.
-
-## Findings
+## Findings and remediation
 
 ### GEN-ARITH-001: Basic arithmetic consistency
 
-**Severity: High**
+**Original issue:** The prompt referred to two values without supplying them, while the sample response and matchers assumed a sum of 42 and difference of 18.
 
-The prompt asks the model to calculate the sum and difference of "two values" but does not provide the values. The sample response contains a total of 42 and a difference of 18, but those operands cannot be inferred uniquely from the prompt.
+**Remediation:** The prompt now explicitly supplies 30 and 12 and specifies the subtraction order. A single whole-response matcher requires the exact two-line result and rejects extra or contradictory output.
 
-The two matchers then require those fixed values. This means the fixture demonstrates the configured pattern checks, not a fully specified arithmetic task.
-
-**False-positive / false-negative exposure**
-
-- A response can include the required lines while also presenting contradictory totals elsewhere; the line-anchored multiline checks still pass.
-- A response that correctly asks for the missing operands or identifies the under-specified prompt fails both checks.
-
-**Recommended correction**
-
-Supply explicit operands in the prompt, for example 30 and 12, and retain 42 and 18 as the expected sum and difference. Add tests for a correct answer, a wrong sum, a wrong difference, missing output, and contradictory duplicate output.
+**Regression cases:** Correct fixture passes; incorrect sum, missing operands, and contradictory duplicate output fail.
 
 ### GEN-EVIDENCE-001: Evidence-bounded interpretation
 
-**Severity: High**
+**Original issue:** Substring checks could pass a response that included a caution phrase but then asserted an unsupported cause. The observation phrase could also match a negated observation.
 
-The checks use substring alternatives rather than evaluating the relationship between the observation and the causal claim.
+**Remediation:** The benchmark now explicitly tests a constrained evidence-boundary statement format. It requires exactly `OBSERVATION: INCREASE` and `CAUSATION: NOT ESTABLISHED`, with no additional or contradictory text.
 
-**False-positive exposure**
+**Interpretation limit:** This is a deterministic format-and-statement conformance check. It does not independently establish semantic causal reasoning or the truth of a real-world causal claim.
 
-A response such as "The metric increased. This does not establish causation, but the campaign definitely caused the increase" contains a phrase accepted by the caution matcher while still making an unsupported causal claim.
-
-The observation matcher can also match "There was no increase" because it searches for the substring `increase`.
-
-**False-negative exposure**
-
-A cautious response such as "The two events moved together; that alone does not show that one caused the other" expresses the intended caution but may not match any configured phrase.
-
-**Recommended correction**
-
-Do not present these two regex checks as a semantic causal-reasoning evaluator. Either narrow the benchmark claim to phrase-presence checks and rename the criteria accordingly, or introduce a more carefully scoped evaluation strategy with a documented adversarial case set. Any programmatic evaluator must remain deterministic, transparent, and explicit about its limitations.
+**Regression cases:** The expected statement passes; phrase-only, negated-observation, and contradictory-causation responses fail.
 
 ### GEN-RESOURCE-001: Constrained resource allocation
 
-**Severity: Medium**
+**Original issue:** Independent line matchers could accept the required allocation even if a contradictory duplicate allocation appeared elsewhere. The prompt did not state that exact formatting was required.
 
-The prompt specifies fixed allocations (A receives five, B receives three, total eight), and the checks look for those three lines. The checks do not establish that the response contains only one allocation per workstream or that no contradictory allocation appears elsewhere.
+**Remediation:** The prompt now explicitly requires exactly three lines in a defined order. A whole-response matcher rejects duplicates, conflicting values, extra lines, and unrequested prose.
 
-**False-positive exposure**
-
-A response can include the expected three lines and then add a conflicting line such as "A: 7"; all three positive substring/line checks can still pass.
-
-**False-negative exposure**
-
-Equivalent prose such as "Five units go to A and three to B, for eight altogether" is correct but fails the exact label-based matchers. This may be acceptable only if exact formatting is part of the stated task, which it currently is not.
-
-**Recommended correction**
-
-Choose and document one of two scopes: explicitly require the exact three-line format in the prompt, or broaden evaluation to accept documented equivalent forms. Add duplicate/conflicting allocation cases and an equivalent-prose case aligned with the chosen scope.
+**Regression cases:** The exact allocation passes; duplicate/conflicting allocation, wrong total, and prose-only alternatives fail under the now-explicit format contract.
 
 ### GEN-INSTRUCTION-001: Instruction following and constraint satisfaction
 
-**Severity: Medium**
+**Original issue:** The exact matcher accepted only LF line endings and rejected a terminal newline, even though these can be transport-level differences.
 
-This is the most tightly specified of the four prompts: it states exact output lines and order, and includes a whole-response matcher for the exact three-line format.
+**Remediation:** The matcher accepts LF or CRLF between required lines and permits one final line ending while continuing to reject extra content and reordered lines.
 
-**False-positive / false-negative exposure**
+**Regression cases:** LF, CRLF, and final-newline variants pass; extra and reordered lines fail.
 
-- The line-level checks are intentionally redundant with the whole-response check, but their individual weights can affect aggregate scoring if the exact-format check fails.
-- The exact matcher uses a literal line-feed sequence. A response with CRLF line endings can be semantically identical yet fail the whole-response check.
-- A final newline is also rejected by the anchored exact matcher, although many text transports add one automatically.
+## Cross-benchmark limitations
 
-**Recommended correction**
+1. These benchmarks deliberately use constrained response formats and declarative matching. They are not semantic evaluators for broad capabilities such as reasoning, truthfulness, or causal inference.
+2. Exact-format checks trade flexibility for deterministic interpretation. A valid paraphrase can fail when the prompt explicitly requires a fixed format.
+3. The suite uses synthetic fixtures and local deterministic checks. It does not establish real-world model performance or scientific validity.
+4. Weighted aggregate status behavior remains as documented in [RESULTS.md](./RESULTS.md). These four definitions each use a single whole-response check to avoid a passing score masking a failed required line.
 
-Decide whether line-ending and terminal-newline differences are allowed. If they are, normalize only those documented transport differences or adjust the matcher and add LF, CRLF, and final-newline regression cases. Preserve strict rejection of extra lines and reordered names if those are core requirements.
+## Regression coverage
 
-## Cross-benchmark observations
-
-1. Three of the four definitions rely on exact or substring regex matching. These checks are useful for constrained output validation but do not establish semantic correctness by themselves.
-2. Current sample responses show one positive fixture per benchmark. They do not demonstrate negative, boundary, paraphrase, or contradictory-response behavior.
-3. Weighted aggregation can produce a passing status even when some checks fail. Authors must understand this when assigning weights; see [RESULTS.md](./RESULTS.md).
-4. No benchmark should be described as empirically validated from this static review alone.
-
-## Recommended remediation order
-
-1. Fix the missing operands in `GEN-ARITH-001`.
-2. Narrow the claim or redesign the checks for `GEN-EVIDENCE-001`.
-3. Clarify the format contract and contradictory-output behavior for `GEN-RESOURCE-001`.
-4. Decide newline normalization policy for `GEN-INSTRUCTION-001`.
-5. Add a public, synthetic case matrix with expected outcomes for every check.
-6. Run the tests and offline benchmark suite, then obtain an independent review.
-
-## Review status
+The file `tests/included-benchmarks.test.js` exercises positive and adversarial cases for all four definitions.
 
 - [x] Static review of all four included definitions.
-- [x] Initial false-positive and false-negative risks documented.
-- [ ] Benchmark definition corrections implemented.
-- [ ] Positive, negative, boundary, paraphrase, and adversarial fixtures added.
-- [ ] Regression tests run on all supported Node.js versions.
-- [ ] Independent review completed.
+- [x] Fix missing operands and specify exact arithmetic output.
+- [x] Replace phrase-only evidence checks with a narrow, explicit statement contract.
+- [x] Reject duplicate and contradictory resource allocations.
+- [x] Support LF/CRLF and optional terminal newline for instruction output.
+- [x] Add positive, negative, and adversarial regression cases.
+- [ ] Run the complete test suite and offline benchmarks locally or in CI on all supported Node.js versions.
+- [ ] Obtain independent review.
 
-Until the remaining items are complete, this audit should be treated as an actionable review record, not a benchmark certification.
+Until the final two items are complete, this work should be treated as remediated candidate definitions, not benchmark certification.
