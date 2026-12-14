@@ -24,14 +24,14 @@ const definition = {
 };
 
 test("evaluates a response and calculates a weighted score", () => {
-  const result = evaluateBenchmark(definition, "PASS");
+  const result = evaluateBenchmark(definition, "PASS", { allowTrustedEvaluators: true });
   assert.equal(result.score, 100);
   assert.equal(result.status, "PASS");
   assert.deepEqual(result.checks, { total: 2, passed: 2, failed: 0 });
 });
 
 test("records failed checks without crashing", () => {
-  const result = evaluateBenchmark(definition, "This response is too long and has no token");
+  const result = evaluateBenchmark(definition, "This response is too long and has no token", { allowTrustedEvaluators: true });
   assert.equal(result.status, "FAIL");
   assert.equal(result.checks.failed, 2);
 });
@@ -49,7 +49,7 @@ test("isolates evaluator exceptions as failed checks", () => {
     ...definition,
     checks: [{ id: "BROKEN", weight: 1, evaluate: () => { throw new Error("broken"); } }],
   };
-  const result = evaluateBenchmark(broken, "anything");
+  const result = evaluateBenchmark(broken, "anything", { allowTrustedEvaluators: true });
   assert.equal(result.checks.failed, 1);
   assert.match(result.details[0].reason, /Evaluator error/);
 });
@@ -149,4 +149,32 @@ test("accepts responses at the 1 MB boundary", () => {
 
   const result = evaluateBenchmark(declarative, "x".repeat(1024 * 1024));
   assert.equal(result.status, "PASS");
+});
+
+
+test("does not execute custom JavaScript evaluators without explicit trusted opt-in", () => {
+  let executed = false;
+  const custom = {
+    ...definition,
+    checks: [{
+      id: "CUSTOM",
+      weight: 1,
+      evaluate: () => {
+        executed = true;
+        return { passed: true };
+      },
+    }],
+  };
+
+  assert.throws(
+    () => evaluateBenchmark(custom, "response"),
+    /Custom JavaScript evaluators are trusted-only/,
+  );
+  assert.equal(executed, false);
+
+  const trustedResult = evaluateBenchmark(custom, "response", {
+    allowTrustedEvaluators: true,
+  });
+  assert.equal(trustedResult.status, "PASS");
+  assert.equal(executed, true);
 });

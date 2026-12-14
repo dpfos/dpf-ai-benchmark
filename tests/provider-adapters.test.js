@@ -4,11 +4,10 @@ import { OpenAICompatibleProvider } from "../src/providers/openai-compatible.js"
 import { GeminiProvider } from "../src/providers/gemini.js";
 
 function mockResponse(payload, status = 200) {
-  return {
-    ok: status >= 200 && status < 300,
+  return new Response(JSON.stringify(payload), {
     status,
-    json: async () => payload,
-  };
+    headers: { "content-type": "application/json" },
+  });
 }
 
 function createFetch(response) {
@@ -234,12 +233,9 @@ test("provider adapters propagate network failures", async () => {
 });
 
 test("both providers reject malformed JSON responses", async () => {
-  const malformedFetch = async () => ({
-    ok: true,
+  const malformedFetch = async () => new Response("{invalid-json", {
     status: 200,
-    json: async () => {
-      throw new SyntaxError("Invalid JSON");
-    },
+    headers: { "content-type": "application/json" },
   });
 
   const providers = [
@@ -303,7 +299,7 @@ test("providers reject invalid timeout configuration", () => {
       model: "test-model",
       timeoutMs: 0,
     }),
-    /timeoutMs must be a positive number/,
+    /timeoutMs must be a positive safe integer/,
   );
 
   assert.throws(
@@ -312,7 +308,7 @@ test("providers reject invalid timeout configuration", () => {
       model: "test-model",
       timeoutMs: -1,
     }),
-    /timeoutMs must be a positive number/,
+    /timeoutMs must be a positive safe integer/,
   );
 });
 
@@ -372,4 +368,97 @@ test("both providers keep credentials out of HTTP error messages", async () => {
       );
     }
   }
+});
+
+
+test("both providers support caller-triggered abort signals", async () => {
+  const providers = [
+    new OpenAICompatibleProvider({
+      apiKey: "test-key",
+      model: "test-model",
+      fetchImpl: (_url, options) =>
+        new Promise((_, reject) => {
+          options.signal.addEventListener("abort", () => {
+            const error = new Error("Aborted");
+            error.name = "AbortError";
+            reject(error);
+          });
+        }),
+    }),
+    new GeminiProvider({
+      apiKey: "test-key",
+      model: "test-model",
+      fetchImpl: (_url, options) =>
+        new Promise((_, reject) => {
+          options.signal.addEventListener("abort", () => {
+            const error = new Error("Aborted");
+            error.name = "AbortError";
+            reject(error);
+          });
+        }),
+    }),
+  ];
+
+  for (const provider of providers) {
+    const controller = new AbortController();
+    const request = provider.generate("Hello", {
+      signal: controller.signal,
+    });
+
+    controller.abort();
+
+    await assert.rejects(request, /Provider request was aborted/);
+  }
+});
+
+
+test("providers reject fractional and overflowing timeout configuration", () => {
+  for (const timeoutMs of [1.5, Number.MAX_SAFE_INTEGER + 1, 2_147_483_648]) {
+    assert.throws(
+      () => new OpenAICompatibleProvider({ apiKey: "key", model: "model", timeoutMs }),
+      /positive safe integer/,
+    );
+    assert.throws(
+      () => new GeminiProvider({ apiKey: "key", model: "model", timeoutMs }),
+      /positive safe integer/,
+    );
+  }
+});
+
+
+test("OpenAI-compatible provider rejects unsafe base URLs", () => {
+  for (const baseUrl of [
+    "http://example.test/v1",
+    "https://user:pass@example.test/v1",
+    "https://example.test/v1?token=secret",
+    "https://example.test/v1#fragment",
+    "not a URL",
+  ]) {
+    assert.throws(
+      () => new OpenAICompatibleProvider({ apiKey: "key", model: "model", baseUrl }),
+      /baseUrl must/,
+    );
+  }
+});
+
+test("both providers reject prompts above the UTF-8 byte limit before fetch", async () => {
+  let fetchCalled = false;
+  const fetchImpl = async () => {
+    fetchCalled = true;
+    throw new Error("Fetch must not be called");
+  };
+  const prompt = "é".repeat(524289);
+
+  const providers = [
+    new OpenAICompatibleProvider({ apiKey: "key", model: "model", fetchImpl }),
+    new GeminiProvider({ apiKey: "key", model: "model", fetchImpl }),
+  ];
+
+  for (const provider of providers) {
+    await assert.rejects(
+      provider.generate(prompt),
+      /prompt exceeds the maximum size of 1048576 UTF-8 bytes/,
+    );
+  }
+  assert.equal(fetchCalled, false);
 });
