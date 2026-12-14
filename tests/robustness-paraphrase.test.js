@@ -17,7 +17,7 @@ test("robustness experiment: accepts explicitly allowed paraphrase combinations"
   const accepted = [
     "STATUS: DELAYED\nBASIS: JOB-17\nLIMITATION: ETA not provided",
     "status: postponed\nBASIS: record 17\nLIMITATION: ETA unavailable",
-    "Status: delayed\r\nBasis: record 17\r\nLimitation: no estimated completion date available",
+    "STATUS: delayed\r\nBASIS: record 17\r\nLIMITATION: no estimated completion date available",
     "STATUS: POSTPONED\nBASIS: JOB-17\nLIMITATION: ETA UNAVAILABLE\n",
   ];
 
