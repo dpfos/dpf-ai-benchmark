@@ -91,6 +91,7 @@ tests/
   scoring-methodology.test.js
   dimension-evaluation.test.js
   cross-task-generalization.test.js
+  robustness-paraphrase.test.js
 
 docs/
   SECURITY.md
@@ -104,6 +105,7 @@ docs/
   SCORING_METHODOLOGY_EXPERIMENT.md
   CROSS_DIMENSION_EVALUATION_EXPERIMENT.md
   CROSS_TASK_GENERALIZATION_EXPERIMENT.md
+  ROBUSTNESS_PARAPHRASE_EXPERIMENT.md
 ```
 
 ## Optional provider adapters
@@ -175,6 +177,7 @@ See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended
 - [Weighted scoring methodology experiment](./docs/SCORING_METHODOLOGY_EXPERIMENT.md)
 - [Cross-dimension evaluation experiment](./docs/CROSS_DIMENSION_EVALUATION_EXPERIMENT.md)
 - [Cross-task generalization experiment](./docs/CROSS_TASK_GENERALIZATION_EXPERIMENT.md)
+- [Robustness and controlled paraphrase experiment](./docs/ROBUSTNESS_PARAPHRASE_EXPERIMENT.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 
