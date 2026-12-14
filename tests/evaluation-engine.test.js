@@ -195,3 +195,44 @@ test("continues evaluating later checks after a malformed evaluator result", () 
   assert.equal(result.checks.passed, 1);
   assert.equal(result.checks.failed, 1);
 });
+
+
+test("rejects UTF-8 responses larger than 1 MiB by encoded byte length", () => {
+  const declarative = {
+    id: "UTF8-SIZE-001",
+    title: "UTF-8 response byte limit",
+    domain: "general",
+    prompt: "Return text.",
+    checks: [{
+      id: "ANY",
+      weight: 1,
+      matcher: { type: "regex", pattern: ".*" },
+    }],
+  };
+
+  const exact = "é".repeat(524288);
+  assert.equal(Buffer.byteLength(exact, "utf8"), 1024 * 1024);
+  assert.equal(evaluateBenchmark(declarative, exact).status, "PASS");
+
+  const over = `${exact}é`;
+  assert.equal(Buffer.byteLength(over, "utf8"), 1024 * 1024 + 2);
+  assert.throws(
+    () => evaluateBenchmark(declarative, over),
+    /1 MB maximum size/,
+  );
+});
+
+test("fails closed when a custom evaluator returns a promise", () => {
+  const asyncDefinition = {
+    ...definition,
+    checks: [{
+      id: "ASYNC",
+      weight: 1,
+      evaluate: async () => ({ passed: true }),
+    }],
+  };
+
+  const result = evaluateBenchmark(asyncDefinition, "anything");
+  assert.equal(result.status, "FAIL");
+  assert.match(result.details[0].reason, /boolean passed property/);
+});
