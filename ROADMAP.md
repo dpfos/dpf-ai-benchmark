@@ -20,6 +20,7 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [ ] Improve error messages for invalid benchmark definitions.
 
 ### 2. Evaluation quality
+- [x] Add an instruction-following benchmark with explicit output and constraint checks.
 - [ ] Add more domain-neutral benchmark examples with explicit expected behavior.
 - [ ] Add boundary and adversarial test cases for scoring and matcher behavior.
 - [ ] Document how to review benchmark criteria for ambiguity and unintended bias.
