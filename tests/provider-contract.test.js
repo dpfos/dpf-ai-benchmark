@@ -80,7 +80,7 @@ test("requestProviderJson rejects an already-aborted external signal", async () 
 test("requestProviderJson rejects fractional and overflowing timeout values", async () => {
   for (const timeoutMs of [1.5, Number.MAX_SAFE_INTEGER + 1, 2_147_483_648, "100"]) {
     await assert.rejects(
-      requestProviderJson(async () => ({ ok: true, json: async () => ({}) }), "https://example.test", {}, timeoutMs),
+      requestProviderJson(async () => new Response("{}", { status: 200 }), "https://example.test", {}, timeoutMs),
       /positive safe integer/,
     );
   }
@@ -90,7 +90,7 @@ test("requestProviderJson rejects malformed abort signals before fetching", asyn
   let fetchCalled = false;
   const fetchImpl = async () => {
     fetchCalled = true;
-    return { ok: true, json: async () => ({}) };
+    return new Response("{}", { status: 200 });
   };
 
   for (const signal of [null, {}, { aborted: false }]) {
