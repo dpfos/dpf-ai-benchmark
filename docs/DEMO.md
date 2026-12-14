@@ -24,6 +24,7 @@ The current examples are:
 | `GEN-ARITH-001` | Checks explicit arithmetic outputs. |
 | `GEN-EVIDENCE-001` | Checks whether an interpretation distinguishes observation from unsupported causation. |
 | `GEN-RESOURCE-001` | Checks a small constrained allocation and its total. |
+| `GEN-INSTRUCTION-001` | Checks exact output constraints, record count, ordering, and absence of extra lines. |
 
 The sample fixtures currently pass their configured checks. These results validate the benchmark definitions and local evaluation path; they are not measurements of a live model and are not a model leaderboard.
 
