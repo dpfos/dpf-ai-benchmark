@@ -65,7 +65,7 @@ These are deterministic fixture expectations, not estimates of real-world false-
 1. These benchmarks deliberately use constrained response formats and declarative matching. They are not semantic evaluators for broad capabilities such as reasoning, truthfulness, or causal inference.
 2. Exact-format checks trade flexibility for deterministic interpretation. A valid paraphrase can fail when the prompt explicitly requires a fixed format.
 3. The suite uses synthetic fixtures and local deterministic checks. It does not establish real-world model performance or scientific validity.
-4. Weighted aggregate status behavior remains as documented in [RESULTS.md](./RESULTS.md). These four definitions each use a single whole-response check to avoid a passing score masking a failed required line.
+4. These four definitions each use a single whole-response check because each prompt defines one inseparable exact-output contract. This is not a recommendation that every future benchmark use one check. Future benchmarks may use multiple checks for genuinely independent criteria; non-negotiable criteria should be marked `critical: true` so a weighted score cannot mask their failure.
 
 ## Regression coverage
 
