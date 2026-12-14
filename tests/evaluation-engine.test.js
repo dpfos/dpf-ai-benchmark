@@ -27,7 +27,9 @@ test("evaluates a response and calculates a weighted score", () => {
   const result = evaluateBenchmark(definition, "PASS");
   assert.equal(result.score, 100);
   assert.equal(result.status, "PASS");
-  assert.deepEqual(result.checks, { total: 2, passed: 2, failed: 0 });
+  assert.deepEqual(result.checks, {
+    total: 2, passed: 2, failed: 0, unmeasurable: 0, criticalFailures: 0,
+  });
 });
 
 test("records failed checks without crashing", () => {
