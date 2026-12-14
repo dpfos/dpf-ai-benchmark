@@ -23,6 +23,21 @@ export function calculateScore(checkResults) {
         `Check result at index ${index} must have a boolean passed value.`,
       );
     }
+
+    if (item.critical !== undefined && typeof item.critical !== "boolean") {
+      throw new TypeError(
+        `Check result at index ${index} must have a boolean critical value when provided.`,
+      );
+    }
+
+    if (
+      item.measurementError !== undefined &&
+      typeof item.measurementError !== "boolean"
+    ) {
+      throw new TypeError(
+        `Check result at index ${index} must have a boolean measurementError value when provided.`,
+      );
+    }
   }
 
   const totalWeight = checkResults.reduce((sum, item) => sum + item.weight, 0);
@@ -31,22 +46,50 @@ export function calculateScore(checkResults) {
     throw new TypeError("Total check weight must be positive and finite.");
   }
 
-  const earnedWeight = checkResults.reduce(
+  const measurementErrors = checkResults.filter(
+    (item) => item.measurementError === true,
+  );
+  const measuredChecks = checkResults.filter(
+    (item) => item.measurementError !== true,
+  );
+  const earnedWeight = measuredChecks.reduce(
     (sum, item) => sum + (item.passed ? item.weight : 0),
     0,
   );
+  const measuredWeight = measuredChecks.reduce(
+    (sum, item) => sum + item.weight,
+    0,
+  );
+  const score = measurementErrors.length > 0
+    ? null
+    : Number(((earnedWeight / totalWeight) * 100).toFixed(2));
+  const passed = measuredChecks.filter((item) => item.passed).length;
+  const failed = measuredChecks.length - passed;
+  const criticalFailures = measuredChecks.filter(
+    (item) => item.critical === true && !item.passed,
+  ).length;
 
-  const score = Number(((earnedWeight / totalWeight) * 100).toFixed(2));
-  const passed = checkResults.filter((item) => item.passed).length;
+  const status = measurementErrors.length > 0
+    ? "ERROR"
+    : criticalFailures > 0
+      ? "FAIL"
+      : score >= 80
+        ? "PASS"
+        : score >= 60
+          ? "PARTIAL"
+          : "FAIL";
 
   return {
     score,
     maxScore: 100,
-    status: score >= 80 ? "PASS" : score >= 60 ? "PARTIAL" : "FAIL",
+    status,
+    measurementStatus: measurementErrors.length > 0 ? "ERROR" : "COMPLETE",
     checks: {
       total: checkResults.length,
       passed,
-      failed: checkResults.length - passed,
+      failed,
+      unmeasurable: measurementErrors.length,
+      criticalFailures,
     },
   };
 }
