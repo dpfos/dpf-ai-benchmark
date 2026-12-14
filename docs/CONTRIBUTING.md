@@ -12,7 +12,7 @@ Thank you for your interest in contributing to DPF AI Benchmark.
 
 ## Development requirements
 
-- Node.js 22, 24, or 26 (supported LTS release lines)
+- Node.js 22.23.5+, 24.22.1+, or 26.12.1+
 - npm
 
 Install dependencies with `npm ci` before running tests or benchmarks.
