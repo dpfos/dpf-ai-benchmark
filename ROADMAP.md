@@ -28,6 +28,7 @@ This roadmap describes intended work, not promised release dates. Priorities may
 - [x] Complete an initial static audit of all four included benchmark definitions.
 - [x] Add a deterministic multi-check scoring experiment for weighted and critical outcomes.
 - [x] Add a cross-dimension experiment to test criterion separation without introducing dimension-level scoring.
+- [x] Add a cross-task generalization experiment across aggregation, operational summary, and resource allocation fixtures.
 - [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
 - [x] Add deterministic positive, negative, and adversarial regression cases for the four included definitions.
 - [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
