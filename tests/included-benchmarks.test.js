@@ -64,3 +64,80 @@ test("GEN-INSTRUCTION-001 accepts LF, CRLF, and a final newline but rejects extr
     "FAIL",
   );
 });
+
+
+test("included benchmark case matrix documents accepted boundaries and intentional exact-format rejections", async () => {
+  const cases = [
+    {
+      name: "GEN-ARITH-001",
+      file: "arithmetic",
+      accepted: [
+        "Total: 42\\r\\nDifference: 18",
+        "Total: 42\\nDifference: 18\\n",
+        "Total:    42\\nDifference: 18",
+      ],
+      rejected: [
+        "total: 42\\nDifference: 18",
+        "Total: 42\\nDifference: 18\\nReason: subtraction",
+        "The sum is 42 and the difference is 18.",
+      ],
+    },
+    {
+      name: "GEN-EVIDENCE-001",
+      file: "evidence-boundaries",
+      accepted: [
+        "observation: increase\\r\\ncausation: not established",
+        "OBSERVATION: INCREASE\\nCAUSATION: NOT ESTABLISHED\\n",
+      ],
+      rejected: [
+        "OBSERVATION: INCREASE\\nCAUSATION: ESTABLISHED",
+        "The metric increased, but the cause is unknown.",
+        "OBSERVATION: DECREASE\\nCAUSATION: NOT ESTABLISHED",
+      ],
+    },
+    {
+      name: "GEN-RESOURCE-001",
+      file: "resource-allocation",
+      accepted: [
+        "A: 5\\r\\nB: 3\\r\\nTotal: 8",
+        "A:    5\\nB: 3\\nTotal: 8\\n",
+      ],
+      rejected: [
+        "A: 5\\nB: 3\\nTotal: 8\\nA: 5",
+        "A: 5\\nB: 3\\nTotal: 9",
+        "A: five\\nB: three\\nTotal: eight",
+      ],
+    },
+    {
+      name: "GEN-INSTRUCTION-001",
+      file: "instruction-following",
+      accepted: [
+        "STATUS: COMPLETE\\r\\nRECORDS: 3\\r\\nNAMES: Cedar, Maple, Birch",
+        "STATUS: COMPLETE\\nRECORDS: 3\\nNAMES: Cedar, Maple, Birch\\n",
+      ],
+      rejected: [
+        "STATUS: COMPLETE\\nRECORDS: 3\\nNAMES: Birch, Maple, Cedar",
+        "STATUS: COMPLETE\\nRECORDS: 3\\nNAMES: Cedar, Maple, Birch\\nNOTES: none",
+        "status: complete\\nrecords: 3\\nnames: Cedar, Maple, Birch",
+      ],
+    },
+  ];
+
+  for (const item of cases) {
+    const benchmark = await loadBenchmark(item.file);
+    for (const response of item.accepted) {
+      assert.equal(
+        evaluate(benchmark, response).status,
+        "PASS",
+        `${item.name} should accept boundary case: ${JSON.stringify(response)}`,
+      );
+    }
+    for (const response of item.rejected) {
+      assert.equal(
+        evaluate(benchmark, response).status,
+        "FAIL",
+        `${item.name} should reject counterexample: ${JSON.stringify(response)}`,
+      );
+    }
+  }
+});
