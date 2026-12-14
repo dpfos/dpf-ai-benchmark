@@ -49,7 +49,8 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 - [x] Add guidance for reviewing ambiguity, false positives, false negatives, scoring weights, and unintended bias.
 - [x] State clearly what benchmark review does and does not establish.
 - [x] Document run-record metadata, hashing guidance, sensitive-data boundaries, and live-provider reproducibility limitations.
-- [ ] Validate the review guide against all four included benchmark definitions and add documented positive/negative/boundary cases.
+- [x] Complete an initial static review of all four included benchmark definitions and document concrete risks.
+- [ ] Correct the identified benchmark-definition weaknesses and add regression fixtures for positive, negative, boundary, paraphrase, and contradictory responses.
 
 ### P1: contributor experience
 
