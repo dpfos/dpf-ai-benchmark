@@ -1,31 +1,61 @@
-import { TextGenerationProvider } from "./provider-contract.js";
+import {
+  TextGenerationProvider,
+  requestProviderJson,
+} from "./provider-contract.js";
 
 export class GeminiProvider extends TextGenerationProvider {
-  constructor({ apiKey, model, fetchImpl = fetch }) {
+  #apiKey;
+  constructor({ apiKey, model, fetchImpl = fetch, timeoutMs = 30000 }) {
     super("google-gemini");
+
     if (!apiKey) throw new Error("An API key is required.");
     if (!model) throw new Error("A model identifier is required.");
-    this.apiKey = apiKey;
+    if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
+      throw new TypeError("timeoutMs must be a positive number.");
+    }
+
+    this.#apiKey = apiKey;
     this.model = model;
     this.fetchImpl = fetchImpl;
+    this.timeoutMs = timeoutMs;
   }
 
   async generate(prompt) {
     if (typeof prompt !== "string" || !prompt.trim()) {
       throw new TypeError("prompt must be a non-empty string.");
     }
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
-    const response = await this.fetchImpl(`${endpoint}?key=${encodeURIComponent(this.apiKey)}`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-    });
-    const payload = await response.json();
-    if (!response.ok) throw new Error(`Provider request failed (${response.status}).`);
+
+    const endpoint =
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
+
+    const payload = await requestProviderJson(
+      this.fetchImpl,
+      endpoint,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-goog-api-key": this.#apiKey,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+        }),
+      },
+      this.timeoutMs,
+    );
+
     const text = payload?.candidates?.[0]?.content?.parts
       ?.map((part) => part.text ?? "")
       .join("");
-    if (typeof text !== "string" || !text) throw new Error("Provider returned no text content.");
-    return { provider: this.providerName, model: this.model, text };
+
+    if (typeof text !== "string" || !text) {
+      throw new Error("Provider returned no text content.");
+    }
+
+    return {
+      provider: this.providerName,
+      model: this.model,
+      text,
+    };
   }
 }

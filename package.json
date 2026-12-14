@@ -4,7 +4,9 @@
   "private": true,
   "description": "A provider-neutral framework for evaluating AI model responses against explicit, reproducible criteria.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": "^22 || ^24 || ^26"
+  },
   "scripts": {
     "test": "node --test",
     "benchmark": "node src/cli.js",

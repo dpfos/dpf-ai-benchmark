@@ -1,28 +1,62 @@
 # DPF AI Benchmark
 
-A provider-neutral, dependency-free starter framework for evaluating AI model responses against explicit, reproducible criteria.
+A provider-neutral, dependency-free framework for evaluating AI model responses against explicit, reproducible criteria.
 
 ## Project status
 
-This is an independent, clean-room project. It does not include DPF OS source modules, football-domain benchmark prompts, DPF Library material, production data, credentials, or the original repository's Git history. It is designed to remain separate from the private DPF OS core.
+DPF AI Benchmark is an independent, clean-room open-source project.
 
-Released under the MIT License. See [LICENSE](./LICENSE) for terms.
+It does not contain DPF OS source modules, football-domain benchmark prompts, DPF Library material, production data, credentials, or the Git history of any private repository.
+
+The project is designed to remain separate from the private DPF OS core.
+
+Released under the MIT License. See [LICENSE](./LICENSE).
+
+## Goals
+
+- Evaluate AI responses against explicit criteria.
+- Keep benchmark definitions understandable and reproducible.
+- Support deterministic, offline benchmark execution.
+- Provide optional provider adapters without coupling the evaluation engine to a specific AI provider.
+- Encourage synthetic, domain-neutral benchmark datasets.
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 22, 24, or 26 (supported LTS release lines)
 - npm
 
 ## Quick start
 
+Clone the repository and install no additional runtime dependencies:
+
 ```bash
+git clone https://github.com/dpfos/dpf-ai-benchmark.git
+cd dpf-ai-benchmark
 npm test
 npm run benchmark
 ```
 
-The included benchmark examples are deterministic and run without network access or API keys.
+The default benchmark suite is deterministic and offline. It does not require API keys or network access.
 
-## Structure
+## Available commands
+
+| Command | Purpose |
+|---|---|
+| `npm test` | Run the test suite |
+| `npm run benchmark` | Execute the included benchmarks |
+| `npm run check` | Run the configured syntax check and tests |
+
+## Included benchmarks
+
+The current general benchmark examples cover:
+
+- `GEN-ARITH-001`: arithmetic evaluation.
+- `GEN-RESOURCE-001`: resource allocation.
+- `GEN-EVIDENCE-001`: evidence boundaries.
+
+These examples use deterministic evaluation criteria. Their scores should not be interpreted as universal rankings of AI models.
+
+## Project structure
 
 ```text
 src/
@@ -34,32 +68,91 @@ src/
     provider-contract.js
     openai-compatible.js
     gemini.js
+
 benchmarks/
   general/
     arithmetic.json
     evidence-boundaries.json
     resource-allocation.json
+
 tests/
   evaluation-engine.test.js
   scoring.test.js
+  provider-adapters.test.js
+  provider-contract.test.js
+
 docs/
   SECURITY.md
   CONTRIBUTING.md
-.env.example
 ```
+
+## Optional provider adapters
+
+The project includes optional adapters for:
+
+- OpenAI-compatible chat completion APIs.
+- Google Gemini generateContent API.
+
+Provider adapters are separate from the default offline benchmark execution. They make outbound requests only when explicitly instantiated and invoked.
+
+### OpenAI-compatible example
+
+```js
+import { OpenAICompatibleProvider } from "./src/providers/openai-compatible.js";
+
+const provider = new OpenAICompatibleProvider({
+  apiKey: process.env.OPENAI_API_KEY,
+  model: process.env.OPENAI_MODEL,
+});
+
+const result = await provider.generate("Explain reproducible AI evaluation.");
+console.log(result.text);
+```
+
+### Gemini example
+
+```js
+import { GeminiProvider } from "./src/providers/gemini.js";
+
+const provider = new GeminiProvider({
+  apiKey: process.env.GEMINI_API_KEY,
+  model: process.env.GEMINI_MODEL,
+});
+
+const result = await provider.generate("Explain reproducible AI evaluation.");
+console.log(result.text);
+```
+
+Set the environment variables in your local shell before running your own integration script. The adapters accept credentials through their constructors; they do not automatically load environment variables.
+
+Never hardcode API keys or commit credentials.
+
+Provider requests transmit prompts to the selected external service. Review that provider's data handling terms before sending sensitive information.
 
 ## Adding a benchmark
 
-A benchmark definition contains an identifier, title, domain, prompt, and weighted checks. Each check has a stable ID and a deterministic evaluator function. Keep test inputs synthetic and avoid personal, confidential, proprietary, or domain-restricted material.
+A benchmark definition contains an identifier, title, domain, prompt, and weighted checks.
 
-## Providers
+Keep benchmark inputs synthetic and criteria deterministic, documented, and independently understandable.
 
-Provider adapters are optional and are not used by the default offline test suite. They require explicit API credentials in the local environment. Never paste credentials into source files or commit `.env`.
+Avoid personal, confidential, proprietary, or domain-restricted material.
 
-## Scope and release notes
+## Contributing
 
-- The default benchmark suite is fully offline and deterministic.
-- Provider adapters are opt-in and may transmit prompts to the selected provider when explicitly configured.
-- No API keys, `.env` files, production data, or private DPF OS materials belong in this repository.
-- The npm package is marked `private` to prevent accidental registry publication; this does not prevent publishing the source repository on GitHub.
-- Public release applies only to this clean-room project snapshot, not to the private DPF OS repository or its history.
+Contributions are welcome. Read [CONTRIBUTING.md](./docs/CONTRIBUTING.md) before opening a pull request.
+
+## Security
+
+Please read [SECURITY.md](./docs/SECURITY.md) for credential handling, data safety, and vulnerability reporting.
+
+## Scope and limitations
+
+- The default benchmark suite is offline and deterministic.
+- Included benchmark examples are not a universal measure of model quality.
+- Provider adapters are optional and require explicit configuration.
+- No production data, private DPF OS materials, or credentials belong in this repository.
+- The npm package is marked private to prevent accidental registry publication. This does not prevent public GitHub hosting.
+
+## License
+
+MIT License. See [LICENSE](./LICENSE).
