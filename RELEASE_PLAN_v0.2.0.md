@@ -32,9 +32,9 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 ### P0: correctness and security
 
 - [ ] Add boundary tests for every public schema constraint and matcher limit.
-- [ ] Add adversarial tests for malformed definitions, large inputs, unsupported RE2 syntax, and scoring edge cases.
+- [x] Add adversarial tests for malformed definitions, large inputs, unsupported RE2 syntax, and scoring edge cases.
 - [ ] Review regex semantics and resource limits against the actual RE2-WASM API.
-- [ ] Ensure all matcher instances are released on both success and failure paths.
+- [x] Ensure all matcher instances are released on both success and failure paths.
 - [ ] Review dependency provenance, lockfile reproducibility, and third-party notices.
 
 ### P1: provider workflow examples
@@ -52,8 +52,8 @@ The baseline CI passed on all three Node.js matrix versions for the merge candid
 - [x] Complete an initial static review of all four included benchmark definitions and document concrete risks.
 - [x] Correct the identified prompt and matcher weaknesses in all four included definitions.
 - [x] Add deterministic positive, negative, and adversarial regression cases.
-- [x] Run the new regression suite and offline benchmarks on Node.js 22, 24, and 26 in CI (workflow run #36 passed).
-- [ ] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
+- [x] Run the integrated regression suite, package checks, and offline benchmarks on Node.js 22, 24, and 26 in CI (workflow run #88 passed).
+- [x] Add broader paraphrase and boundary fixtures where the explicit-format contracts permit them.
 
 ### P1: contributor experience
 
