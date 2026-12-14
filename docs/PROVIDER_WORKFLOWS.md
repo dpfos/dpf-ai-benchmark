@@ -99,3 +99,14 @@ Do not paste real credentials into issues, pull requests, benchmark definitions,
 ## What this workflow measures
 
 This example measures only the explicit check in the local benchmark definition against the returned text. It does not validate the provider's overall quality, compare models fairly, or create a universal ranking. For meaningful comparisons, keep prompts, benchmark versions, model identifiers, provider settings, and evaluation criteria recorded consistently.
+
+
+## Provider input and response limits
+
+Both adapters reject prompts larger than 1,048,576 UTF-8 bytes before making a network request. Provider response bodies are read as a stream and capped at 1,048,576 bytes before JSON parsing. A declared `Content-Length` above the limit is rejected before reading; streamed responses without that header are still counted chunk by chunk and cancelled when the limit is crossed.
+
+## Custom OpenAI-compatible endpoints and trust
+
+A custom `baseUrl` must be a valid HTTPS URL and cannot contain embedded username/password credentials, query parameters, or fragments. The default endpoint remains the official OpenAI API URL.
+
+This validation is syntax and transport validation, not a complete SSRF defense. Custom endpoints are trusted configuration only. Do not let untrusted users submit or control `baseUrl` values in a server-side deployment. If a product needs user-configurable provider endpoints, route requests through a controlled egress layer that enforces destination allowlists and blocks loopback, private, link-local, and metadata destinations after DNS resolution, with protections against DNS rebinding and redirects. The adapter alone does not provide those network-layer guarantees.
