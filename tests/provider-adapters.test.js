@@ -428,3 +428,38 @@ test("providers reject fractional and overflowing timeout configuration", () => 
     );
   }
 });
+
+
+test("pre-aborted caller signals are rejected before listener registration or fetch", async () => {
+  let addedListeners = 0;
+  let removedListeners = 0;
+  let fetchCalls = 0;
+
+  const signal = {
+    aborted: true,
+    addEventListener() {
+      addedListeners += 1;
+    },
+    removeEventListener() {
+      removedListeners += 1;
+    },
+  };
+
+  const provider = new OpenAICompatibleProvider({
+    apiKey: "test-key",
+    model: "test-model",
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      return mockResponse({ choices: [{ message: { content: "unexpected" } }] });
+    },
+  });
+
+  await assert.rejects(
+    provider.generate("Hello", { signal }),
+    /Provider request was aborted/,
+  );
+
+  assert.equal(addedListeners, 0);
+  assert.equal(removedListeners, 0);
+  assert.equal(fetchCalls, 0);
+});
