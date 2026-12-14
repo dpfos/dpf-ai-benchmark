@@ -4,11 +4,10 @@ import { OpenAICompatibleProvider } from "../src/providers/openai-compatible.js"
 import { GeminiProvider } from "../src/providers/gemini.js";
 
 function mockResponse(payload, status = 200) {
-  return {
-    ok: status >= 200 && status < 300,
+  return new Response(JSON.stringify(payload), {
     status,
-    json: async () => payload,
-  };
+    headers: { "content-type": "application/json" },
+  });
 }
 
 function createFetch(response) {
@@ -234,12 +233,9 @@ test("provider adapters propagate network failures", async () => {
 });
 
 test("both providers reject malformed JSON responses", async () => {
-  const malformedFetch = async () => ({
-    ok: true,
+  const malformedFetch = async () => new Response("{invalid-json", {
     status: 200,
-    json: async () => {
-      throw new SyntaxError("Invalid JSON");
-    },
+    headers: { "content-type": "application/json" },
   });
 
   const providers = [
