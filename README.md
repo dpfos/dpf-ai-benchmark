@@ -1,6 +1,6 @@
 # DPF AI Benchmark
 
-A provider-neutral, dependency-free framework for evaluating AI model responses against explicit, reproducible criteria.
+A provider-neutral, provider-neutral framework for evaluating AI model responses against explicit, reproducible criteria.
 
 ## Project status
 
