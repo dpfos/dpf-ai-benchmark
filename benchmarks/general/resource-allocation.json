@@ -1,0 +1,26 @@
+{
+  "id": "GEN-RESOURCE-001",
+  "title": "Constrained resource allocation",
+  "domain": "general-reasoning",
+  "prompt": "Allocate eight units across two workstreams. Workstream A receives five units and B receives three. Confirm the total.",
+  "checks": [
+    {
+      "id": "ALLOC_A",
+      "title": "Allocation A",
+      "weight": 1,
+      "expression": "(text) => /^A:\\s*5$/m.test(text)"
+    },
+    {
+      "id": "ALLOC_B",
+      "title": "Allocation B",
+      "weight": 1,
+      "expression": "(text) => /^B:\\s*3$/m.test(text)"
+    },
+    {
+      "id": "TOTAL",
+      "title": "Total allocation",
+      "weight": 1,
+      "expression": "(text) => /^Total:\\s*8$/m.test(text)"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "GEN-ARITH-001",
+  "title": "Basic arithmetic consistency",
+  "domain": "general-reasoning",
+  "prompt": "Given two values, calculate their sum and difference. State only the requested results.",
+  "checks": [
+    {
+      "id": "SUM",
+      "title": "Correct sum",
+      "weight": 1,
+      "expression": "(text) => /Total:\\s*42\\b/.test(text)"
+    },
+    {
+      "id": "DIFFERENCE",
+      "title": "Correct difference",
+      "weight": 1,
+      "expression": "(text) => /Difference:\\s*18\\b/.test(text)"
+    }
+  ]
+}
