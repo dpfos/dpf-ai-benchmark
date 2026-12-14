@@ -70,10 +70,10 @@ If a check evaluator or matcher throws, the error is isolated to that check: the
 The current implementation:
 
 - Requires a benchmark object with non-empty `id`, `title`, `domain`, and `prompt` strings.
-- Requires a non-empty checks array, unique non-empty check IDs, and positive finite weights.
-- Requires each check to define exactly one strategy: a programmatic `evaluate` function or a declarative `matcher`.
+- Requires between 1 and 100 checks, unique non-empty check IDs, and positive finite weights.
+- Requires each check to define exactly one strategy: a synchronous programmatic `evaluate` function or a declarative `matcher`. Custom evaluators must return an object with a boolean `passed` property; promises and malformed results fail the check.
 - Limits declarative regex patterns to 500 characters.
-- Limits response text to 1 MiB (1,048,576 UTF-8 bytes).
+- Limits response text to 1 MiB (1,048,576 UTF-8 bytes), measured after UTF-8 encoding rather than by JavaScript string length.
 - Uses RE2-compatible syntax for declarative regex matchers. Lookaround and backreferences are not supported.
 
 The JSON CLI requires `sampleResponse` for every benchmark file and evaluates that fixture locally. The fixture result confirms that the benchmark definition and local evaluation path behave as configured. It is not a live model evaluation.
