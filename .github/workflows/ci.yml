@@ -2,9 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - "**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - release/v0.2.0-prep
+      - quality/benchmark-review-and-reproducibility
 
 permissions:
   contents: read
@@ -32,6 +36,9 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+
+      - name: Run package checks
+        run: npm run check
 
       - name: Run benchmarks
         run: npm run benchmark
