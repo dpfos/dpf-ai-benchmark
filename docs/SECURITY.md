@@ -51,7 +51,7 @@ Reports will be reviewed by the project owner. Please allow reasonable time for 
 - A benchmark definition may contain at most 100 checks to bound per-evaluation work.
 - RE2's match-memory limit is configured with an 8 MiB `maxMem` value. This is not a cap on the WebAssembly instance's fixed memory footprint.
 - RE2 instances must be released with `delete()` after use.
-- Provider request timeouts must be positive safe integers within the Node.js timer range (maximum 2,147,483,647 ms). Caller-provided abort signals are validated before the request starts.
+- Provider request timeouts must be positive safe integers within the Node.js timer range (maximum 2,147,483,647 ms). Caller-provided abort signals are validated before the request starts.\n- Provider prompts are limited to 1 MiB (1,048,576 UTF-8 bytes), checked before outbound requests.\n- Provider response bodies are streamed and capped at 1 MiB (1,048,576 bytes) before JSON parsing; declared lengths and actual streamed bytes are both checked.\n- OpenAI-compatible custom base URLs must use HTTPS and cannot include embedded credentials, query parameters, or fragments. This is not a complete SSRF defense: custom endpoints are trusted configuration only. Server-side deployments accepting user-controlled destinations require controlled egress enforcement, including DNS resolution and redirect protections.
 - RE2 does not support backreferences or lookahead/lookbehind assertions.
   Unsupported expressions are rejected; there is no JavaScript RegExp fallback.
 - RE2 requires Unicode mode. The implementation adds the `u` flag when omitted.
