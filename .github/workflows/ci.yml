@@ -34,5 +34,8 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Run package checks
+        run: npm run check
+
       - name: Run benchmarks
         run: npm run benchmark
