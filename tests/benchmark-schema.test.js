@@ -104,3 +104,42 @@ test("rejects duplicate check identifiers", () => {
   assert.equal(result.valid, false);
   assert.match(result.errors.join(" "), /Duplicate check id/);
 });
+
+test("rejects RE2-incompatible lookahead expressions", () => {
+  const result = validateBenchmark({
+    ...validDefinition,
+    checks: [{
+      ...validDefinition.checks[0],
+      matcher: { type: "regex", pattern: "PASS(?=!)" },
+    }],
+  });
+
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /regular expression supported by RE2/);
+});
+
+test("rejects RE2-incompatible backreferences", () => {
+  const result = validateBenchmark({
+    ...validDefinition,
+    checks: [{
+      ...validDefinition.checks[0],
+      matcher: { type: "regex", pattern: "(PASS)\\1" },
+    }],
+  });
+
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /regular expression supported by RE2/);
+});
+
+test("rejects duplicate matcher flags", () => {
+  const result = validateBenchmark({
+    ...validDefinition,
+    checks: [{
+      ...validDefinition.checks[0],
+      matcher: { type: "regex", pattern: "PASS", flags: "ii" },
+    }],
+  });
+
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(" "), /unique flags/);
+});

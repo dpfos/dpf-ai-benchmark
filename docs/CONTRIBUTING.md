@@ -15,7 +15,7 @@ Thank you for your interest in contributing to DPF AI Benchmark.
 - Node.js 22, 24, or 26 (supported LTS release lines)
 - npm
 
-The project has no required runtime dependency installation step.
+Install dependencies with `npm ci` before running tests or benchmarks.
 
 ## Local validation
 
@@ -92,7 +92,12 @@ JSON definitions should use the declarative regex matcher:
 }
 ```
 
-The matcher is data, not executable JavaScript. Do not use `eval`, dynamic
-imports, or code generation to interpret benchmark files. Keep regular
-expressions short and simple; avoid patterns with potentially catastrophic
-backtracking. Review all benchmark definitions before adding them.
+The matcher is data, not executable JavaScript. Do not use `eval`,
+dynamic imports, or code generation to interpret benchmark files.
+
+Declarative regex matchers use `@adguard/re2-wasm` (RE2), not JavaScript
+`RegExp`. RE2 provides linear-time matching. Patterns must be compatible
+with RE2: backreferences and lookaround assertions are not supported.
+Unicode mode is always enabled. The dot operator matches newline characters
+regardless of the `s` flag. Review patterns for these semantic differences
+and keep benchmark expressions understandable.

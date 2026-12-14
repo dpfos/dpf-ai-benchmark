@@ -43,8 +43,17 @@ Reports will be reviewed by the project owner. Please allow reasonable time for 
 ## Benchmark definition safety
 
 - JSON benchmark files are treated as data and are never evaluated as JavaScript.
-- Declarative regular-expression matchers are limited in length and supported flags.
-- Keep regular expressions simple. Avoid nested ambiguous quantifiers and other
-  patterns that may cause excessive backtracking.
+- Declarative regex matchers are compiled and evaluated with
+  `@adguard/re2-wasm`, not the native JavaScript `RegExp` engine.
+- RE2 provides linear-time matching to mitigate catastrophic backtracking.
+- Matcher patterns are limited to 500 characters.
+- Matcher input is limited to 1 MiB (1 MB).
+- RE2 matcher memory is configured with an 8 MiB maximum per instance.
+- RE2 instances must be released with `delete()` after use.
+- RE2 does not support backreferences or lookahead/lookbehind assertions.
+  Unsupported expressions are rejected; there is no JavaScript RegExp fallback.
+- RE2 requires Unicode mode. The implementation adds the `u` flag when omitted.
+- RE2 treats `.` as matching newline characters regardless of the `s` flag.
+  Review patterns for this semantic difference from JavaScript RegExp.
 - Review benchmark files before accepting contributions. Do not load benchmark
   definitions from untrusted sources into automated evaluation services.

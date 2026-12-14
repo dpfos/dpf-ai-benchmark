@@ -1,5 +1,14 @@
+import { RE2 } from "@adguard/re2-wasm";
+
+export const MAX_REGEX_MEMORY_BYTES = 8 * 1024 * 1024;
+export const MAX_RESPONSE_BYTES = 1024 * 1024;
+
 const isRecord = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
+
+function normalizeMatcherFlags(flags = "") {
+  return flags.includes("u") ? flags : `${flags}u`;
+}
 
 function validateMatcher(matcher, index, errors) {
   if (!isRecord(matcher)) {
@@ -21,18 +30,30 @@ function validateMatcher(matcher, index, errors) {
     return;
   }
 
+  const flags = matcher.flags ?? "";
+
   if (
-    matcher.flags !== undefined &&
-    (typeof matcher.flags !== "string" || !/^[imsu]*$/.test(matcher.flags))
+    typeof flags !== "string" ||
+    !/^[imsu]*$/.test(flags) ||
+    new Set(flags).size !== flags.length
   ) {
-    errors.push(`checks[${index}].matcher.flags must contain only i, m, s, or u.`);
+    errors.push(`checks[${index}].matcher.flags must contain unique flags from i, m, s, or u.`);
     return;
   }
 
+  let expression;
+
   try {
-    new RegExp(matcher.pattern, matcher.flags);
+    expression = new RE2(
+      matcher.pattern,
+      normalizeMatcherFlags(flags),
+      MAX_REGEX_MEMORY_BYTES,
+    );
   } catch {
-    errors.push(`checks[${index}].matcher must contain a valid regular expression.`);
+    errors.push(`checks[${index}].matcher must contain a valid regular expression supported by RE2.`);
+    return;
+  } finally {
+    expression?.delete();
   }
 }
 

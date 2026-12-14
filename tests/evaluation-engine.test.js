@@ -95,3 +95,58 @@ test("fails a declarative check when its pattern does not match", () => {
   assert.equal(result.score, 0);
   assert.equal(result.status, "FAIL");
 });
+
+test("evaluates potentially expensive patterns using RE2", () => {
+  const safe = {
+    id: "REDOS-001",
+    title: "RE2 safety",
+    domain: "general",
+    prompt: "Test a pattern.",
+    checks: [{
+      id: "PATTERN",
+      weight: 1,
+      matcher: { type: "regex", pattern: "^(a+)+$" },
+    }],
+  };
+
+  const result = evaluateBenchmark(safe, `${"a".repeat(10000)}!`);
+
+  assert.equal(result.status, "FAIL");
+  assert.equal(result.checks.failed, 1);
+});
+
+test("rejects responses larger than 1 MB", () => {
+  const declarative = {
+    id: "SIZE-001",
+    title: "Response size limit",
+    domain: "general",
+    prompt: "Return text.",
+    checks: [{
+      id: "ANY",
+      weight: 1,
+      matcher: { type: "regex", pattern: ".*" },
+    }],
+  };
+
+  assert.throws(
+    () => evaluateBenchmark(declarative, "x".repeat(1024 * 1024 + 1)),
+    /1 MB maximum size/,
+  );
+});
+
+test("accepts responses at the 1 MB boundary", () => {
+  const declarative = {
+    id: "SIZE-002",
+    title: "Response size boundary",
+    domain: "general",
+    prompt: "Return text.",
+    checks: [{
+      id: "ANY",
+      weight: 1,
+      matcher: { type: "regex", pattern: "^x+$" },
+    }],
+  };
+
+  const result = evaluateBenchmark(declarative, "x".repeat(1024 * 1024));
+  assert.equal(result.status, "PASS");
+});

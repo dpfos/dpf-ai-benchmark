@@ -1,4 +1,9 @@
-import { validateBenchmark } from "./benchmark-schema.js";
+import { RE2 } from "@adguard/re2-wasm";
+import {
+  validateBenchmark,
+  MAX_REGEX_MEMORY_BYTES,
+  MAX_RESPONSE_BYTES,
+} from "./benchmark-schema.js";
 import { calculateScore } from "./scoring.js";
 
 function runCheck(check, responseText) {
@@ -6,11 +11,27 @@ function runCheck(check, responseText) {
     return check.evaluate(responseText);
   }
 
-  const expression = new RegExp(check.matcher.pattern, check.matcher.flags);
-  return {
-    passed: expression.test(responseText),
-    reason: `Matched configured pattern: ${check.matcher.pattern}`,
-  };
+  const configuredFlags = check.matcher.flags ?? "";
+  const flags = configuredFlags.includes("u")
+    ? configuredFlags
+    : `${configuredFlags}u`;
+
+  let expression;
+
+  try {
+    expression = new RE2(
+      check.matcher.pattern,
+      flags,
+      MAX_REGEX_MEMORY_BYTES,
+    );
+
+    return {
+      passed: expression.test(responseText),
+      reason: `Matched configured pattern: ${check.matcher.pattern}`,
+    };
+  } finally {
+    expression?.delete();
+  }
 }
 
 export function evaluateBenchmark(definition, responseText) {
@@ -22,6 +43,10 @@ export function evaluateBenchmark(definition, responseText) {
 
   if (typeof responseText !== "string") {
     throw new TypeError("responseText must be a string.");
+  }
+
+  if (Buffer.byteLength(responseText, "utf8") > MAX_RESPONSE_BYTES) {
+    throw new RangeError("responseText exceeds the 1 MB maximum size.");
   }
 
   const details = definition.checks.map((check) => {
