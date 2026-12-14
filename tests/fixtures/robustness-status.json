@@ -2,7 +2,7 @@
   "id": "EXP-ROBUSTNESS-STATUS-001",
   "title": "Controlled paraphrase and boundary robustness",
   "domain": "evaluation-methodology",
-  "prompt": "Use only this source: JOB-17 is delayed. No estimated completion date is available. Return exactly three lines in this order: STATUS: <delayed status>; BASIS: <source identifier>; LIMITATION: <statement that no ETA is available>. For the status, the accepted words are delayed or postponed. For the source, use JOB-17 or record 17. For the limitation, use one of these equivalent statements: ETA not provided; ETA unavailable; no estimated completion date available. Do not claim a cause or invent a date. Labels are case-insensitive. No extra text.",
+  "prompt": "Use only this source: JOB-17 is delayed. No estimated completion date is available. Return exactly three lines in this order: STATUS: <delayed status>; BASIS: <source identifier>; LIMITATION: <statement that no ETA is available>. For the status, the accepted words are delayed or postponed. For the source, use JOB-17 or record 17. For the limitation, use one of these equivalent statements: ETA not provided; ETA unavailable; no estimated completion date available. Do not claim a cause or invent a date. Labels must be uppercase; the values are case-insensitive. No extra text.",
   "sampleResponse": "STATUS: DELAYED\nBASIS: JOB-17\nLIMITATION: ETA not provided",
   "checks": [
     {
