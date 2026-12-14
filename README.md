@@ -92,6 +92,7 @@ tests/
   dimension-evaluation.test.js
   cross-task-generalization.test.js
   robustness-paraphrase.test.js
+  reviewer-agreement-protocol.test.js
 
 docs/
   SECURITY.md
@@ -106,6 +107,7 @@ docs/
   CROSS_DIMENSION_EVALUATION_EXPERIMENT.md
   CROSS_TASK_GENERALIZATION_EXPERIMENT.md
   ROBUSTNESS_PARAPHRASE_EXPERIMENT.md
+  RELIABILITY_REVIEWER_AGREEMENT.md
 ```
 
 ## Optional provider adapters
@@ -178,6 +180,7 @@ See [Reproducibility and Run Records](./docs/REPRODUCIBILITY.md) for recommended
 - [Cross-dimension evaluation experiment](./docs/CROSS_DIMENSION_EVALUATION_EXPERIMENT.md)
 - [Cross-task generalization experiment](./docs/CROSS_TASK_GENERALIZATION_EXPERIMENT.md)
 - [Robustness and controlled paraphrase experiment](./docs/ROBUSTNESS_PARAPHRASE_EXPERIMENT.md)
+- [Benchmark reliability and reviewer agreement protocol](./docs/RELIABILITY_REVIEWER_AGREEMENT.md)
 - [Community guide](./docs/COMMUNITY.md)
 - [Project landing page](./docs/index.html)
 

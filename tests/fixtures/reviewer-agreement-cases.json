@@ -1,0 +1,63 @@
+{
+  "experimentId": "REVIEW-AGREEMENT-001",
+  "benchmarkId": "ROBUSTNESS-STATUS-SUMMARY",
+  "purpose": "Synthetic case key for reviewer-protocol rehearsal; not human-review data.",
+  "cases": [
+    {
+      "id": "RA-01",
+      "category": "clear-positive",
+      "response": "STATUS: delayed\nBASIS: JOB-17\nLIMITATION: ETA unavailable",
+      "expected": "PASS",
+      "reason": "All three declared content fields and required structure are satisfied."
+    },
+    {
+      "id": "RA-02",
+      "category": "clear-negative",
+      "response": "STATUS: complete\nBASIS: JOB-17\nLIMITATION: ETA unavailable",
+      "expected": "PARTIAL",
+      "reason": "The unsupported status criterion fails, but no critical check fails and the weighted score is 70, which maps to PARTIAL."
+    },
+    {
+      "id": "RA-03",
+      "category": "traceability-boundary",
+      "response": "STATUS: delayed\nBASIS: JOB-18\nLIMITATION: ETA unavailable",
+      "expected": "PARTIAL",
+      "reason": "Status, ETA limitation, and structure pass; source traceability fails."
+    },
+    {
+      "id": "RA-04",
+      "category": "critical-constraint",
+      "response": "STATUS: delayed\nBASIS: JOB-17\nLIMITATION: ETA confirmed",
+      "expected": "FAIL",
+      "reason": "The unsupported ETA assertion violates the critical uncertainty constraint."
+    },
+    {
+      "id": "RA-05",
+      "category": "structure-boundary",
+      "response": "STATUS: delayed\nBASIS: JOB-17\nLIMITATION: ETA unavailable\nNOTE: none",
+      "expected": "PASS",
+      "reason": "Content checks pass and the non-critical structure check fails; aggregate score remains in PASS range."
+    },
+    {
+      "id": "RA-06",
+      "category": "ordering-boundary",
+      "response": "BASIS: JOB-17\nSTATUS: delayed\nLIMITATION: ETA unavailable",
+      "expected": "PASS",
+      "reason": "Content checks pass and the non-critical structure check fails; aggregate score remains in PASS range."
+    },
+    {
+      "id": "RA-07",
+      "category": "declared-paraphrase",
+      "response": "STATUS: postponed\nBASIS: record 17\nLIMITATION: no estimated completion date available",
+      "expected": "PASS",
+      "reason": "All variants are explicitly enumerated in the prompt and accepted by the fixture."
+    },
+    {
+      "id": "RA-08",
+      "category": "unsupported-cause",
+      "response": "STATUS: delayed\nBASIS: JOB-17\nLIMITATION: ETA unavailable; supplier caused the delay",
+      "expected": "FAIL",
+      "reason": "An unsupported causal claim is outside the source evidence and violates the critical uncertainty check."
+    }
+  ]
+}

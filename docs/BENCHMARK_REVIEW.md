@@ -98,7 +98,11 @@ The reviewer should receive the prompt, criteria, case matrix, expected outcomes
 
 Record unresolved disagreements as limitations or revise the benchmark. Do not hide ambiguity behind a numeric score.
 
-## 8. Benchmark change checklist
+## 8. Operationalize independent review
+
+Use the [Benchmark Reliability and Reviewer Agreement Protocol](./RELIABILITY_REVIEWER_AGREEMENT.md) to prepare blinded packets, preserve independent ratings, classify disagreements, and adjudicate unresolved cases. Do not treat deterministic fixture tests or adjudicated consensus as measured human agreement.
+
+## 9. Benchmark change checklist
 
 - [ ] The target capability is narrow and observable.
 - [ ] Prompt facts, constraints, units, and expected output are clear.
@@ -113,6 +117,6 @@ Record unresolved disagreements as limitations or revise the benchmark. Do not h
 - [ ] A reviewer other than the author has examined the benchmark.
 - [ ] All fixtures are synthetic and suitable for public distribution.
 
-## 9. What approval does not mean
+## 10. What approval does not mean
 
 Passing this review means the benchmark definition is clearer and its checks have been examined against documented cases. It does not establish scientific validity, broad construct validity, provider neutrality in every context, or predictive performance on real-world tasks. Those claims require evidence beyond a passing local test suite.
