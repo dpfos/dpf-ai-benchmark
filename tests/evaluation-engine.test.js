@@ -152,3 +152,46 @@ test("accepts responses at the 1 MB boundary", () => {
   const result = evaluateBenchmark(declarative, "x".repeat(1024 * 1024));
   assert.equal(result.status, "PASS");
 });
+
+
+test("fails closed when a custom evaluator returns a non-boolean passed value", () => {
+  for (const malformedResult of [
+    { passed: "false", reason: "not a boolean" },
+    { passed: 1 },
+    {},
+    null,
+  ]) {
+    const malformed = {
+      ...definition,
+      checks: [{
+        id: "MALFORMED",
+        weight: 1,
+        evaluate: () => malformedResult,
+      }],
+    };
+
+    const result = evaluateBenchmark(malformed, "anything");
+    assert.equal(result.score, 0);
+    assert.equal(result.status, "FAIL");
+    assert.equal(result.checks.failed, 1);
+    assert.match(
+      result.details[0].reason,
+      /Evaluator error: Evaluator must return an object with a boolean passed property/,
+    );
+  }
+});
+
+test("continues evaluating later checks after a malformed evaluator result", () => {
+  const mixed = {
+    ...definition,
+    checks: [
+      { id: "MALFORMED", weight: 1, evaluate: () => ({ passed: "false" }) },
+      { id: "VALID", weight: 1, evaluate: () => ({ passed: true, reason: "valid" }) },
+    ],
+  };
+
+  const result = evaluateBenchmark(mixed, "anything");
+  assert.equal(result.score, 50);
+  assert.equal(result.checks.passed, 1);
+  assert.equal(result.checks.failed, 1);
+});
