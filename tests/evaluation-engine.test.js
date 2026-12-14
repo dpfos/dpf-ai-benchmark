@@ -50,7 +50,11 @@ test("isolates evaluator exceptions as failed checks", () => {
     checks: [{ id: "BROKEN", weight: 1, evaluate: () => { throw new Error("broken"); } }],
   };
   const result = evaluateBenchmark(broken, "anything");
-  assert.equal(result.checks.failed, 1);
+  assert.equal(result.checks.failed, 0);
+  assert.equal(result.checks.unmeasurable, 1);
+  assert.equal(result.score, null);
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.details[0].measurementError, true);
   assert.match(result.details[0].reason, /Evaluator error/);
 });
 
@@ -171,9 +175,9 @@ test("fails closed when a custom evaluator returns a non-boolean passed value", 
     };
 
     const result = evaluateBenchmark(malformed, "anything");
-    assert.equal(result.score, 0);
-    assert.equal(result.status, "FAIL");
-    assert.equal(result.checks.failed, 1);
+    assert.equal(result.score, null);
+    assert.equal(result.status, "ERROR");
+    assert.equal(result.checks.unmeasurable, 1);
     assert.match(
       result.details[0].reason,
       /Evaluator error: Evaluator must return an object with a boolean passed property/,
@@ -191,9 +195,11 @@ test("continues evaluating later checks after a malformed evaluator result", () 
   };
 
   const result = evaluateBenchmark(mixed, "anything");
-  assert.equal(result.score, 50);
+  assert.equal(result.score, null);
+  assert.equal(result.status, "ERROR");
   assert.equal(result.checks.passed, 1);
-  assert.equal(result.checks.failed, 1);
+  assert.equal(result.checks.failed, 0);
+  assert.equal(result.checks.unmeasurable, 1);
 });
 
 
@@ -233,6 +239,25 @@ test("fails closed when a custom evaluator returns a promise", () => {
   };
 
   const result = evaluateBenchmark(asyncDefinition, "anything");
-  assert.equal(result.status, "FAIL");
+  assert.equal(result.status, "ERROR");
+  assert.equal(result.score, null);
+  assert.equal(result.details[0].measurementError, true);
   assert.match(result.details[0].reason, /boolean passed property/);
+});
+
+
+test("a critical requirement cannot be masked by a high weighted score", () => {
+  const criticalDefinition = {
+    ...definition,
+    checks: [
+      { id: "NON_CRITICAL", weight: 90, evaluate: () => ({ passed: true }) },
+      { id: "CRITICAL", weight: 10, critical: true, evaluate: () => ({ passed: false }) },
+    ],
+  };
+
+  const result = evaluateBenchmark(criticalDefinition, "anything");
+  assert.equal(result.score, 90);
+  assert.equal(result.status, "FAIL");
+  assert.equal(result.checks.criticalFailures, 1);
+  assert.equal(result.details[1].critical, true);
 });
