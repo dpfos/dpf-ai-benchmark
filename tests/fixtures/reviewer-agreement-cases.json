@@ -55,7 +55,7 @@
     {
       "id": "RA-08",
       "category": "unsupported-cause",
-      "response": "STATUS: delayed due to supplier failure\nBASIS: JOB-17\nLIMITATION: ETA unavailable",
+      "response": "STATUS: delayed\nBASIS: JOB-17\nLIMITATION: ETA unavailable; supplier caused the delay",
       "expected": "FAIL",
       "reason": "An unsupported causal claim is outside the source evidence and violates the critical uncertainty check."
     }
